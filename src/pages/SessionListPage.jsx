@@ -1,28 +1,53 @@
-import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import useSessions from "../hooks/useSessions";
+import SessionList from "../components/SessionList";
+import Select from "../components/Select";
+import Loading from "../components/Loading";
+import ErrorState from "../components/ErrorState";
+import EmptyState from "../components/EmptyState";
+import Button from "../components/Button";
 
-// 임시 연결 테스트: Supabase에서 상담 기록을 불러와 개수를 표시
+const FILTERS = ["전체", "납기", "원가", "수익성", "TOC", "기타"];
+
 export default function SessionListPage() {
-  const [count, setCount] = useState(null);  // 불러온 개수 (처음엔 아직 모름 = null)
-  const [error, setError] = useState(null);  // 실패 시 에러 메시지
+  // 데이터 가져오기는 커스텀 훅에 맡김 → 이 화면은 "보여 주기"만
+  const { sessions, loading, error, refetch } = useSessions();
+  // 필터 선택값: 이 화면만 쓰는 상태라 여기에 둠
+  const [filter, setFilter] = useState("전체");
 
-  // useEffect: 화면이 처음 나타난 직후 한 번 실행 ([] = 의존성 없음)
-  useEffect(() => {
-    supabase
-      .from("sessions")   // sessions 표에서
-      .select("*")        // 모든 열을 가져와라
-      .then(({ data, error }) => {
-        if (error) setError(error.message);  // 실패 → 에러 state 변경 → 다시 렌더링
-        else setCount(data.length);          // 성공 → 개수 state 변경 → 다시 렌더링
-      });
-  }, []);
+  // 비동기 상태를 순서대로 판단 (로딩 → 에러)
+  if (loading) return <Loading message="상담 기록을 불러오는 중입니다..." />;
+  if (error) return <ErrorState message={`목록을 불러오지 못했습니다. (${error})`} onRetry={refetch} />;
+
+  // 필터 적용: "전체"면 그대로, 아니면 분류가 같은 것만
+  const filtered =
+    filter === "전체" ? sessions : sessions.filter((s) => s.category === filter);
 
   return (
     <section>
-      <h1>상담 기록 목록</h1>
-      {error && <p style={{ color: "red" }}>연결 실패: {error}</p>}
-      {count === null && !error && <p>불러오는 중...</p>}
-      {count !== null && <p>✅ Supabase 연결 성공! 상담 기록 {count}건을 불러왔습니다.</p>}
+      <div className="page-head">
+        <h1>상담 기록 목록</h1>
+        <Link to="/sessions/new"><Button>+ 새 기록</Button></Link>
+      </div>
+
+      {/* 이벤트(선택) → setFilter(상태 변경) → 다시 렌더링 → 목록 변경 */}
+      <Select
+        label={`분류 필터 (${filtered.length}건)`}
+        name="filter"
+        options={FILTERS}
+        value={filter}
+        onChange={(e) => setFilter(e.target.value)}
+      />
+
+      {/* 빈 상태 → 안내, 데이터 있음 → 카드 목록 */}
+      {filtered.length === 0 ? (
+        <EmptyState
+          message={filter === "전체" ? "아직 등록된 상담 기록이 없습니다." : `「${filter}」 분류의 기록이 없습니다.`}
+        />
+      ) : (
+        <SessionList sessions={filtered} />
+      )}
     </section>
   );
 }
