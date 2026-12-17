@@ -18,8 +18,8 @@
 | 3 | 재사용 컴포넌트 8개 | ✅ 완료 |
 | 4 | Supabase 연결 (테이블, RLS, `.env`, 클라이언트) | ✅ 완료 |
 | 5 | 커스텀 훅으로 목록·상세 조회 + 분류 필터 | ✅ 완료 |
-| 6 | 등록·수정 폼(검증·제출 중 상태) + 삭제 | ⏳ 진행 예정 |
-| 7 | 이벤트 → 상태 → 렌더링 지점 3곳 이상 정리 | ⏳ 진행 예정 |
+| 6 | 등록·수정 폼(검증·제출 중 상태) + 삭제 + 성공 알림 | ✅ 완료 |
+| 7 | 이벤트 → 상태 → 렌더링 지점 정리 (8곳) | ✅ 완료 |
 | 8 | Vercel 배포 + 최종 점검 | ⏳ 진행 예정 |
 
 ---
@@ -133,12 +133,15 @@ react-crud-app/
    │  ├─ TextArea.jsx
    │  ├─ Select.jsx
    │  ├─ SessionCard.jsx
-   │  └─ SessionList.jsx
+   │  ├─ SessionList.jsx
+   │  ├─ SessionForm.jsx  # 등록·수정 공용 폼
+   │  └─ Notice.jsx       # 성공 알림
    ├─ hooks/             # 커스텀 훅
    │  ├─ useSessions.js       # 목록 조회
    │  └─ useSessionDetail.js  # 상세 1건 조회
    └─ lib/
-      └─ supabase.js     # Supabase 클라이언트 (앱 전체 공용)
+      ├─ supabase.js     # Supabase 클라이언트 (앱 전체 공용)
+      └─ sessionsApi.js  # 등록·수정·삭제 함수
 ```
 
 ---
@@ -186,7 +189,15 @@ react-crud-app/
 > 같은 UI 패턴을 페이지마다 따로 만들지 않고 **재사용 컴포넌트 3개로 통일**했습니다.
 
 ### 3-5. 「하나의 기능」이 라우팅 → 컴포넌트 → 상태 → 이벤트 → 렌더링으로 어떻게 이어지나?
-⏳ 6단계(등록 기능) 완료 후, 「새 기록 등록」 하나를 예로 전체 흐름을 정리할 예정입니다.
+「새 상담 기록 등록」을 예로 들면:
+
+| 단계 | 내용 |
+|---|---|
+| **라우팅** | `/sessions/new` → `SessionNewPage` |
+| **컴포넌트** | `SessionNewPage`가 `SessionForm`에 빈 `initialValues`와 `handleCreate`를 props로 전달. 폼은 `Input`·`Select`·`TextArea`·`Button`·`ErrorState`로 구성 |
+| **상태** | `values`(입력값), `errors`(검증), `submitting`(저장 중), `submitError`(실패) |
+| **이벤트** | 입력 `onChange` → `setValues` / 제출 `onSubmit` → `validate` → `createSession` |
+| **렌더링** | 입력값·에러 문구·「저장 중...」 버튼이 상태에 따라 다시 그려지고, 성공 시 `navigate`로 상세 화면 + ✅ 등록 알림 |
 
 ---
 
@@ -293,7 +304,7 @@ PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
 
 | 요구사항 | 구현 | 상태 |
 |---|---|---|
-| 재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐) | **9개** | ✅ |
+| 재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐) | **11개** | ✅ |
 | 페이지 컴포넌트와 UI 컴포넌트 분리 | `pages/` ↔ `components/` | ✅ |
 | 로딩/에러/빈 상태를 재사용 컴포넌트로 통일 | `Loading`, `ErrorState`, `EmptyState` | ✅ |
 
@@ -308,8 +319,9 @@ PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
 | 7 | `Select` | `label`, `value`, `onChange`, `options` | 선택지 목록 |
 | 8 | `SessionCard` | `session` | 카드에 표시되는 기록 내용, 상세 링크 |
 | 9 | `SessionList` | `sessions` | 넘겨받은 배열만큼 카드 그리드 표시 |
+| 10 | `SessionForm` | `initialValues`, `onSubmit`, `submitLabel` | 등록(빈칸)·수정(기존 값) 겸용, 버튼 문구 |
+| 11 | `Notice` | `message` | 메시지가 있을 때만 초록 알림 표시 |
 
-> ⏳ 6단계에서 `SessionForm`을 추가하면 10개가 됩니다.
 
 **증적 — 미리보기 화면(`/about`)에서 확인한 내용**
 - 같은 `Button`이 `variant`에 따라 파랑·회색·빨강, `disabled`면 흐리게 표시
@@ -330,23 +342,24 @@ PS> git push
    441c22a..3f9db9c  main -> main
 ```
 
-### 4-4. 상태 관리 (React 중심) 🔄 진행 중 (조회 완료, 폼은 6단계)
+### 4-4. 상태 관리 (React 중심) ✅
 
 | 요구사항 | 구현 | 상태 |
 |---|---|---|
-| 폼 입력 상태 (controlled input) | `useState` + `value`/`onChange` (`/about` 미리보기) | ✅ 미리보기 / ⏳ 실제 폼 6단계 |
+| 폼 입력 상태 (controlled input) | `SessionForm`의 `values` state + 공용 `handleChange` | ✅ |
 | 목록/상세 데이터 상태 | `useSessions` → `sessions`, `useSessionDetail` → `session` | ✅ |
 | 로딩/에러 상태 | 훅의 `loading`·`error` → `Loading`·`ErrorState(onRetry=refetch)` | ✅ |
 | 커스텀 훅 1개 이상 | `useSessions()`, `useSessionDetail(id)` **2개** | ✅ |
 
-### 4-5. CRUD (Supabase 원격 데이터) 🔄 진행 중
+### 4-5. CRUD (Supabase 원격 데이터) ✅
 
 | 요구사항 | 상태 |
 |---|---|
 | 목록 조회 | ✅ 카드 3장, 최근 날짜 순 정렬 |
 | 상세 조회 (라우트 파라미터) | ✅ `/sessions/:id` → `useParams` → `.eq("id", id)` |
-| 등록 / 수정 | ⏳ 6단계 |
-| 삭제 | ⏳ 6단계 |
+| 등록 | ✅ 폼 → `createSession` → 새 기록 상세로 이동 + 알림 |
+| 수정 | ✅ 기존 값이 채워진 폼 → `updateSession` → 상세로 이동 + 알림 |
+| 삭제 | ✅ 확인창 → `deleteSession` → 목록으로 이동 + 알림, 카드 갱신 |
 
 **증적 — Supabase 프로젝트**
 - 조직: Free 플랜 / 프로젝트: `coaching-log`
@@ -403,16 +416,16 @@ PS> (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count
 ✅ Supabase 연결 성공! 상담 기록 3건을 불러왔습니다.
 ```
 
-### 4-6. 폼 UX ⏳ 6단계
+### 4-6. 폼 UX ✅
 
 | 요구사항 | 상태 |
 |---|---|
-| 필수값 검증 (비어 있으면 제출 불가) | ⏳ (`Input`의 `error` prop 준비 완료) |
-| 에러 메시지를 입력 필드 근처에 표시 | ⏳ (`.field-error` 스타일 준비 완료) |
-| 제출 중 버튼 비활성화 / 진행 표시 | ⏳ (`Button`의 `disabled` prop 준비 완료) |
-| 요청 실패 시 화면에 실패 사실 표시 | ⏳ (`ErrorState` 준비 완료) |
+| 필수값 검증 (비어 있으면 제출 불가) | ✅ `validate()` — 회사명·상담 주제·상담 날짜·상담 내용 |
+| 에러 메시지를 입력 필드 근처에 표시 | ✅ 빨간 테두리 + 입력칸 바로 아래 문구 |
+| 제출 중 버튼 비활성화 / 진행 표시 | ✅ 「저장 중...」, 「삭제 중...」 |
+| 요청 실패 시 화면에 실패 사실 표시 | ✅ `try/catch` → `ErrorState` 「저장(삭제)에 실패했습니다」 |
 
-### 4-7. React 이벤트 & 렌더링 🔄
+### 4-7. React 이벤트 & 렌더링 ✅ (8곳 — 상세는 [PROCESS 7단계](docs/PROCESS.md#7단계-이벤트--상태--렌더링-지점-정리))
 
 상태 변경이 렌더링 변화로 이어지는 지점 (최소 3곳):
 
@@ -422,7 +435,10 @@ PS> (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count
 | 2 | 분류 선택 | `setCategory` | 카드 배지 변경 | `/about` 미리보기 | ✅ |
 | 3 | 메모 입력 | `setMemo` | 글자 수 실시간 증가 | `/about` 미리보기 | ✅ |
 | 4 | 분류 필터 변경 | `setFilter` | 카드 목록·건수 라벨 변경, 0건이면 빈 상태 | `/sessions` | ✅ |
-| 5 | 저장 성공 | ⏳ | 알림 표시 + 이동 | `/sessions/new` | ⏳ 7단계 |
+| 5 | 빈 칸으로 제출 | `setErrors` | 빨간 테두리 + 필드 아래 에러 문구 | `/sessions/new` | ✅ |
+| 6 | 「등록하기」 클릭 | `setSubmitting(true)` | 버튼 비활성화 + 「저장 중...」 | `/sessions/new` | ✅ |
+| 7 | 저장 성공 | `navigate(..., { state })` | 상세 화면 + ✅ 알림 | `/sessions/:id` | ✅ |
+| 8 | 「삭제」 확인 | `setDeleting(true)` → 이동 | 「삭제 중...」 → 목록 + ✅ 삭제 알림 | `/sessions` | ✅ |
 
 ### 4-8. 배포 ⏳ 8단계
 
@@ -513,7 +529,7 @@ branch 'main' set up to track 'origin/main'.
 | 6 | 연결 성공 화면 | `docs/screenshots/06-connect-success.png` | ⏳ |
 | 7 | 목록(카드 3장) / 필터 TOC / 빈 상태(원가) | `docs/screenshots/07-list.png` | ⏳ 캡처 저장 |
 | 8 | 상세 `/sessions/1` / 없는 번호 `/sessions/999` | `docs/screenshots/08-detail.png` | ⏳ 캡처 저장 |
-| 9 | 등록·수정 폼 (검증 에러, 제출 중) | | ⏳ 6단계 |
+| 9 | 등록 폼 검증 에러 / 등록 후 상세 / 수정 알림 / 삭제 확인창 / 삭제 알림 | `docs/screenshots/09-crud-*.png` | ⏳ 캡처 저장 |
 | 10 | 배포 URL 접속 화면 | | ⏳ 8단계 |
 
 <!-- 이미지 삽입 예: ![홈 화면](docs/screenshots/01-home.png) -->
@@ -610,6 +626,16 @@ branch 'main' set up to track 'origin/main'.
 - **확인:** `select * from public.sessions;` → 3 rows
 - **해결:** 추가 조치 불필요
 
+### T10. JSX 빨간 물결선 — 최상위 요소가 2개
+- **문제:** `SessionListPage.jsx`에 알림을 추가한 뒤 return 안 전체에 빨간 물결선
+- **원인:** `<Notice />`를 `</section>` **바깥**에 넣어 return 안의 최상위 요소가 `<section>`과 `<Notice>` 2개가 됨 (JSX는 최상위 요소가 하나여야 함)
+- **해결:** `<Notice />`를 `<section>` 안쪽 맨 위로 이동 (파일 전체 교체)
+
+### T11. 코드를 바꿨는데 「삭제」 버튼이 안 보임
+- **문제:** 상세 화면 코드를 교체했는데 화면이 그대로
+- **확인:** VS Code 탭의 ●(미저장) 여부, 파일 안에서 `Ctrl+F` → `handleDelete` 검색으로 코드 반영 여부 확인
+- **해결:** 저장 후 브라우저 `F5` 새로고침 → 「삭제」 버튼 표시
+
 ---
 
 ## 10. 커밋 기록
@@ -625,4 +651,7 @@ branch 'main' set up to track 'origin/main'.
 | `3f9db9c` | Feat: 폼·카드 컴포넌트(Input, TextArea, Select, SessionCard) 추가 | 3 |
 | (확인 필요) | Feat: Supabase 클라이언트 설정 및 연결 테스트 | 4 |
 | `7f0e281` (확인 필요) | Docs: README 및 작업 과정 기록(PROCESS.md) 작성 | 문서 |
-| (확인 필요) | Feat: 커스텀 훅(useSessions, useSessionDetail)으로 목록·상세 조회 구현 | 5 |
+| `1b26c1e` | Feat: 커스텀 훅(useSessions, useSessionDetail)으로 목록·상세 조회 구현 | 5 |
+| `e17a6d3` | Feat: 상담 기록 등록 폼(검증·제출 중 상태) 구현 | 6 |
+| `957e0b9` | Feat: 상담 기록 수정 기능 구현 (등록 폼 재사용) | 6 |
+| `b54ff15` | Feat: 상담 기록 삭제 및 성공 알림(Notice) 구현 - CRUD 완성 | 6 |
