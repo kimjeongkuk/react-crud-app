@@ -46,3 +46,6 @@ body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; color: #1
 .pre { white-space: pre-wrap; }  /* 줄바꿈 그대로 표시 */
 .actions { display: flex; gap: 8px; }
 
+/* ===== 성공 알림 ===== */
+.notice { background: #e6f4f1; color: #1d6b61; padding: 12px 16px; border-radius: 10px; font-weight: 700; }
+

@@ -26,7 +26,7 @@ export default function SessionEditPage() {
   // 폼에 넘겨줄 저장 함수: 수정 성공 → 상세 화면으로 이동
   async function handleUpdate(values) {
     await updateSession(id, values); // 실패하면 SessionForm의 catch로 감
-    navigate(`/sessions/${id}`);
+    navigate(`/sessions/${id}`, { state: { message: "수정 내용이 저장되었습니다." } });
   }
 
   return (
