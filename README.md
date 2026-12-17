@@ -17,7 +17,7 @@
 | 2 | 라우팅 7개 + 공통 레이아웃 + 404 | ✅ 완료 |
 | 3 | 재사용 컴포넌트 8개 | ✅ 완료 |
 | 4 | Supabase 연결 (테이블, RLS, `.env`, 클라이언트) | ✅ 완료 |
-| 5 | 커스텀 훅으로 목록·상세 조회 | ⏳ 진행 예정 |
+| 5 | 커스텀 훅으로 목록·상세 조회 + 분류 필터 | ✅ 완료 |
 | 6 | 등록·수정 폼(검증·제출 중 상태) + 삭제 | ⏳ 진행 예정 |
 | 7 | 이벤트 → 상태 → 렌더링 지점 3곳 이상 정리 | ⏳ 진행 예정 |
 | 8 | Vercel 배포 + 최종 점검 | ⏳ 진행 예정 |
@@ -132,8 +132,11 @@ react-crud-app/
    │  ├─ Input.jsx
    │  ├─ TextArea.jsx
    │  ├─ Select.jsx
-   │  └─ SessionCard.jsx
-   ├─ hooks/             # 커스텀 훅 (⏳ 5단계)
+   │  ├─ SessionCard.jsx
+   │  └─ SessionList.jsx
+   ├─ hooks/             # 커스텀 훅
+   │  ├─ useSessions.js       # 목록 조회
+   │  └─ useSessionDetail.js  # 상세 1건 조회
    └─ lib/
       └─ supabase.js     # Supabase 클라이언트 (앱 전체 공용)
 ```
@@ -168,7 +171,7 @@ react-crud-app/
 - `useEffect(() => { ... }, [])` — 화면이 **처음 나타난 직후 한 번** 실행됩니다. (`[]` = 의존성 없음)
 - 렌더링 중에 바로 데이터를 요청하면 요청 → state 변경 → 다시 렌더링 → 또 요청… 의 반복이 생길 수 있어, **데이터 요청은 useEffect 안에서** 합니다.
 - 4단계 연결 테스트(`SessionListPage`)에서 `useEffect` 안에서 `supabase.from("sessions").select("*")`를 호출해 3건을 불러왔습니다.
-- ⏳ 5단계: 상세 페이지에서 `[id]`를 의존성으로 두어 **주소의 id가 바뀔 때마다 다시 요청**하는 흐름을 추가 설명 예정
+- 5단계: 커스텀 훅 `useSessionDetail(id)`는 `useCallback(..., [id])`로 만든 요청 함수를 useEffect 의존성에 두어, **주소의 id가 바뀔 때마다 다시 요청**합니다.
 
 ### 3-4. 비동기 흐름의 로딩/성공/실패/빈 상태를 어떻게 표현했나?
 
@@ -177,7 +180,8 @@ react-crud-app/
 | 로딩 | 응답을 기다리는 중 | `<Loading />` — 회전 스피너 + 문구 |
 | 실패 | 요청 에러 | `<ErrorState onRetry={...} />` — 에러 문구 + 「다시 시도」 |
 | 빈 상태 | 성공했지만 0건 | `<EmptyState />` — 📭 안내 문구 |
-| 성공 | 데이터 1건 이상 | 카드 목록 (⏳ 5단계) |
+| 성공 | 데이터 1건 이상 | `<SessionList />` 카드 목록 |
+| (상세) 없는 번호 | `maybeSingle()` 결과 `null` | `<EmptyState>` "N번 상담 기록을 찾을 수 없습니다" |
 
 > 같은 UI 패턴을 페이지마다 따로 만들지 않고 **재사용 컴포넌트 3개로 통일**했습니다.
 
@@ -289,7 +293,7 @@ PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
 
 | 요구사항 | 구현 | 상태 |
 |---|---|---|
-| 재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐) | **8개** | ✅ |
+| 재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐) | **9개** | ✅ |
 | 페이지 컴포넌트와 UI 컴포넌트 분리 | `pages/` ↔ `components/` | ✅ |
 | 로딩/에러/빈 상태를 재사용 컴포넌트로 통일 | `Loading`, `ErrorState`, `EmptyState` | ✅ |
 
@@ -303,8 +307,9 @@ PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
 | 6 | `TextArea` | `label`, `value`, `onChange`, `error`, `rows` | 높이, 에러 표시 |
 | 7 | `Select` | `label`, `value`, `onChange`, `options` | 선택지 목록 |
 | 8 | `SessionCard` | `session` | 카드에 표시되는 기록 내용, 상세 링크 |
+| 9 | `SessionList` | `sessions` | 넘겨받은 배열만큼 카드 그리드 표시 |
 
-> ⏳ 6단계에서 `SessionList`, `SessionForm`을 추가하면 10개가 됩니다.
+> ⏳ 6단계에서 `SessionForm`을 추가하면 10개가 됩니다.
 
 **증적 — 미리보기 화면(`/about`)에서 확인한 내용**
 - 같은 `Button`이 `variant`에 따라 파랑·회색·빨강, `disabled`면 흐리게 표시
@@ -325,21 +330,21 @@ PS> git push
    441c22a..3f9db9c  main -> main
 ```
 
-### 4-4. 상태 관리 (React 중심) 🔄 진행 중
+### 4-4. 상태 관리 (React 중심) 🔄 진행 중 (조회 완료, 폼은 6단계)
 
 | 요구사항 | 구현 | 상태 |
 |---|---|---|
 | 폼 입력 상태 (controlled input) | `useState` + `value`/`onChange` (`/about` 미리보기) | ✅ 미리보기 / ⏳ 실제 폼 6단계 |
-| 목록/상세 데이터 상태 | 연결 테스트에서 `count` state 사용 | 🔄 5단계 |
-| 로딩/에러 상태 | 연결 테스트에서 `error` state, 로딩 문구 | 🔄 5단계에서 공통 컴포넌트로 교체 |
-| 커스텀 훅 1개 이상 | ⏳ `useSessions()`, `useSessionDetail(id)` 예정 | ⏳ |
+| 목록/상세 데이터 상태 | `useSessions` → `sessions`, `useSessionDetail` → `session` | ✅ |
+| 로딩/에러 상태 | 훅의 `loading`·`error` → `Loading`·`ErrorState(onRetry=refetch)` | ✅ |
+| 커스텀 훅 1개 이상 | `useSessions()`, `useSessionDetail(id)` **2개** | ✅ |
 
 ### 4-5. CRUD (Supabase 원격 데이터) 🔄 진행 중
 
 | 요구사항 | 상태 |
 |---|---|
-| 목록 조회 | 🔄 연결 확인 완료(3건) / 리스트 UI는 5단계 |
-| 상세 조회 (라우트 파라미터) | ⏳ 5단계 |
+| 목록 조회 | ✅ 카드 3장, 최근 날짜 순 정렬 |
+| 상세 조회 (라우트 파라미터) | ✅ `/sessions/:id` → `useParams` → `.eq("id", id)` |
 | 등록 / 수정 | ⏳ 6단계 |
 | 삭제 | ⏳ 6단계 |
 
@@ -416,7 +421,7 @@ PS> (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count
 | 1 | 상담 주제 입력 | `setTitle` | 카드 제목 실시간 변경 + 에러 메시지 사라짐 | `/about` 미리보기 | ✅ |
 | 2 | 분류 선택 | `setCategory` | 카드 배지 변경 | `/about` 미리보기 | ✅ |
 | 3 | 메모 입력 | `setMemo` | 글자 수 실시간 증가 | `/about` 미리보기 | ✅ |
-| 4 | 분류 필터 변경 | ⏳ | 목록 변경 | `/sessions` | ⏳ 7단계 |
+| 4 | 분류 필터 변경 | `setFilter` | 카드 목록·건수 라벨 변경, 0건이면 빈 상태 | `/sessions` | ✅ |
 | 5 | 저장 성공 | ⏳ | 알림 표시 + 이동 | `/sessions/new` | ⏳ 7단계 |
 
 ### 4-8. 배포 ⏳ 8단계
@@ -506,8 +511,8 @@ branch 'main' set up to track 'origin/main'.
 | 4 | 폼 미리보기 (입력 → 카드 실시간 변경) | `docs/screenshots/04-form-preview.png` | ⏳ |
 | 5 | Supabase `sessions` 테이블 3 rows | `docs/screenshots/05-supabase-table.png` | ⏳ |
 | 6 | 연결 성공 화면 | `docs/screenshots/06-connect-success.png` | ⏳ |
-| 7 | 목록(카드) / 로딩 / 빈 상태 | | ⏳ 5단계 |
-| 8 | 상세 | | ⏳ 5단계 |
+| 7 | 목록(카드 3장) / 필터 TOC / 빈 상태(원가) | `docs/screenshots/07-list.png` | ⏳ 캡처 저장 |
+| 8 | 상세 `/sessions/1` / 없는 번호 `/sessions/999` | `docs/screenshots/08-detail.png` | ⏳ 캡처 저장 |
 | 9 | 등록·수정 폼 (검증 에러, 제출 중) | | ⏳ 6단계 |
 | 10 | 배포 URL 접속 화면 | | ⏳ 8단계 |
 
@@ -619,4 +624,5 @@ branch 'main' set up to track 'origin/main'.
 | `441c22a` | Feat: 공통 UI 컴포넌트(Button, Loading, ErrorState, EmptyState) 추가 | 3 |
 | `3f9db9c` | Feat: 폼·카드 컴포넌트(Input, TextArea, Select, SessionCard) 추가 | 3 |
 | (확인 필요) | Feat: Supabase 클라이언트 설정 및 연결 테스트 | 4 |
-| (확인 필요) | Docs: README 작성 (1~4단계 증적) | 문서 |
+| `7f0e281` (확인 필요) | Docs: README 및 작업 과정 기록(PROCESS.md) 작성 | 문서 |
+| (확인 필요) | Feat: 커스텀 훅(useSessions, useSessionDetail)으로 목록·상세 조회 구현 | 5 |
