@@ -10,6 +10,12 @@ export default function useSessionDetail(id) {
   const fetchSession = useCallback(async () => {
     setLoading(true);
     setError(null);
+        // id가 숫자가 아니면(예: /sessions/abcd) DB에 묻지 않고 "없음"으로 처리
+    if (!/^\d+$/.test(id)) {
+      setSession(null);
+      setLoading(false);
+      return;
+    }
     const { data, error } = await supabase
       .from("sessions")
       .select("*")
