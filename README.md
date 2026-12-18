@@ -7,7 +7,7 @@
 |---|---|
 | 🌐 배포 URL | https://react-crud-app-sandy-nine.vercel.app |
 | 💻 GitHub | https://github.com/kimjeongkuk/react-crud-app |
-| 📘 작업 과정 기록 | [docs/PROCESS.md](docs/PROCESS.md) — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문 |
+| 📘 작업 과정 기록 | [docs/PROCESS.md](docs/PROCESS.md) — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문, **평가 대비 심화 Q&A 14개**, **역방향 학습 과제 8개** |
 
 ### 진행 현황
 
