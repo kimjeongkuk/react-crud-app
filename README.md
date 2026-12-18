@@ -1,91 +1,129 @@
-# 코칭 상담 기록 (Coaching Session Log)
+kimjeongkuk
+react-crud-app
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+kimjeongkuk
+react-crud-app
+Public
+About
 
-> 코디세이 미션 **「버튼 누르면 화면이 스르륵 바뀌는 요즘 웹사이트 만들기」** 수행 결과물
-> React SPA + Supabase로 만든 **제조기업 코칭 상담 기록 관리 서비스**
+react-crud-app-sandy-nine.vercel.app
+Resources
+Readme
+Activity
+Stars
+0 stars
+Watchers
+0 watching
+Forks
+0 forks
+kimjeongkuk
+kimjeongkuk
+Fix: index.html에 남은 불필요한 문자 제거
+7b9b72a
+ · 
+16 hours ago
+Name		
+public
+Feat: Vite 기반 React 프로젝트 초기 구성
+4 days ago
+src
+Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리
+16 hours ago
+.gitignore
+Feat: Vite 기반 React 프로젝트 초기 구성
+4 days ago
+.oxlintrc.json
+Feat: Vite 기반 React 프로젝트 초기 구성
+4 days ago
+PROCESS.md
+Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리
+16 hours ago
+README.md
+Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리
+16 hours ago
+index.html
+Fix: index.html에 남은 불필요한 문자 제거
+16 hours ago
+package-lock.json
+Feat: Vite 기반 React 프로젝트 초기 구성
+4 days ago
+package.json
+Feat: Vite 기반 React 프로젝트 초기 구성
+4 days ago
+vercel.json
+Chore: SPA 새로고침 404 방지를 위한 vercel.json 추가
+17 hours ago
+Repository files navigation
+README
+코칭 상담 기록 (Coaching Session Log)
+코디세이 미션 「버튼 누르면 화면이 스르륵 바뀌는 요즘 웹사이트 만들기」 수행 결과물 React SPA + Supabase로 만든 제조기업 코칭 상담 기록 관리 서비스
 
-| 항목 | 링크 |
-|---|---|
-| 🌐 배포 URL | https://react-crud-app-sandy-nine.vercel.app |
-| 💻 GitHub | https://github.com/kimjeongkuk/react-crud-app |
-| 📘 작업 과정 기록 | [docs/PROCESS.md](docs/PROCESS.md) — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문 |
+항목	링크
+🌐 배포 URL	⏳ 8단계(배포) 완료 후 기입
+💻 GitHub	https://github.com/kimjeongkuk/react-crud-app
+📘 작업 과정 기록	docs/PROCESS.md — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문
+진행 현황
+단계	내용	상태
+1	프로젝트 기본 구성 (Vite, 폴더 구조, .env 보호)	✅ 완료
+2	라우팅 7개 + 공통 레이아웃 + 404	✅ 완료
+3	재사용 컴포넌트 8개	✅ 완료
+4	Supabase 연결 (테이블, RLS, .env, 클라이언트)	✅ 완료
+5	커스텀 훅으로 목록·상세 조회 + 분류 필터	✅ 완료
+6	등록·수정 폼(검증·제출 중 상태) + 삭제 + 성공 알림	✅ 완료
+7	이벤트 → 상태 → 렌더링 지점 정리 (8곳)	✅ 완료
+8	Vercel 배포 + 최종 점검	⏳ 진행 예정
+목차
+미션 소개
+최종 결과물
+과제 목표 — 스스로 설명하기
+기능 요구 사항 — 구현 내용과 증적
+보너스 과제
+개발 환경
+제약 사항 준수
+결과 화면
+트러블슈팅
+커밋 기록
+1. 미션 소개
+서비스 주제
+제조기업 코칭 현장에서 진행한 상담 내용과 다음 액션(Next Action)을 기록·관리하는 서비스입니다. 핵심 데이터는 「상담 기록(session)」 한 종류이며, 이것을 등록·조회·수정·삭제(CRUD)합니다.
 
-### 진행 현황
+이 미션에서 확인하고 싶은 것
+사용자 이벤트 → 상태(state) 변화 → 렌더링 변화
 
-| 단계 | 내용 | 상태 |
-|---|---|---|
-| 1 | 프로젝트 기본 구성 (Vite, 폴더 구조, `.env` 보호) | ✅ 완료 |
-| 2 | 라우팅 7개 + 공통 레이아웃 + 404 | ✅ 완료 |
-| 3 | 재사용 컴포넌트 8개 | ✅ 완료 |
-| 4 | Supabase 연결 (테이블, RLS, `.env`, 클라이언트) | ✅ 완료 |
-| 5 | 커스텀 훅으로 목록·상세 조회 + 분류 필터 | ✅ 완료 |
-| 6 | 등록·수정 폼(검증·제출 중 상태) + 삭제 + 성공 알림 | ✅ 완료 |
-| 7 | 이벤트 → 상태 → 렌더링 지점 정리 (8곳) | ✅ 완료 |
-| 8 | Vercel 배포 + 환경변수 등록 + 최종 점검 | ✅ 완료 |
+이론으로만 알던 React의 동작 원리를 직접 만든 화면에서 눈으로 확인하는 것이 목표입니다.
 
----
+핵심 데이터 설계
+필드	타입	의미	필수
+id	bigint (자동 증가)	고유 번호	자동
+client_name	text	코칭 대상 회사	✅
+title	text	상담 주제	✅
+session_date	date	상담 날짜 (기본값: 오늘)	✅
+category	text	분류: 납기 / 원가 / 수익성 / TOC / 기타	✅ (기본값: 기타)
+content	text	상담 내용	✅
+next_action	text	다음 할 일	
+created_at	timestamptz	작성 시각	자동
+⚠️ 배포된 사이트는 누구나 접속할 수 있으므로 실제 고객 정보는 넣지 않고 가상의 샘플 데이터만 사용합니다.
 
-## 목차
+2. 최종 결과물
+기술 스택
+구분	사용 기술
+프레임워크	React (Vite 템플릿)
+빌드 도구	Vite v8.4.2 (create-vite v9.4.0)
+라우팅	react-router-dom
+백엔드(BaaS)	Supabase (PostgreSQL, Seoul 리전) — @supabase/supabase-js
+언어	JavaScript (JSX)
+스타일	순수 CSS (src/index.css)
+배포	⏳ Vercel 예정
+💡 정확한 라이브러리 버전은 npm list react react-dom react-router-dom @supabase/supabase-js로 확인해 기입합니다.
 
-1. [미션 소개](#1-미션-소개)
-2. [최종 결과물](#2-최종-결과물)
-3. [과제 목표 — 스스로 설명하기](#3-과제-목표--스스로-설명하기)
-4. [기능 요구 사항 — 구현 내용과 증적](#4-기능-요구-사항--구현-내용과-증적)
-5. [보너스 과제](#5-보너스-과제)
-6. [개발 환경](#6-개발-환경)
-7. [제약 사항 준수](#7-제약-사항-준수)
-8. [결과 화면](#8-결과-화면)
-9. [트러블슈팅](#9-트러블슈팅)
-10. [커밋 기록](#10-커밋-기록)
-
----
-
-## 1. 미션 소개
-
-### 서비스 주제
-제조기업 코칭 현장에서 진행한 **상담 내용과 다음 액션(Next Action)을 기록·관리**하는 서비스입니다.
-핵심 데이터는 **「상담 기록(session)」 한 종류**이며, 이것을 등록·조회·수정·삭제(CRUD)합니다.
-
-### 이 미션에서 확인하고 싶은 것
-> 사용자 이벤트 → 상태(state) 변화 → 렌더링 변화
-
-이론으로만 알던 React의 동작 원리를 **직접 만든 화면에서 눈으로 확인**하는 것이 목표입니다.
-
-### 핵심 데이터 설계
-
-| 필드 | 타입 | 의미 | 필수 |
-|---|---|---|---|
-| `id` | bigint (자동 증가) | 고유 번호 | 자동 |
-| `client_name` | text | 코칭 대상 회사 | ✅ |
-| `title` | text | 상담 주제 | ✅ |
-| `session_date` | date | 상담 날짜 (기본값: 오늘) | ✅ |
-| `category` | text | 분류: 납기 / 원가 / 수익성 / TOC / 기타 | ✅ (기본값: 기타) |
-| `content` | text | 상담 내용 | ✅ |
-| `next_action` | text | 다음 할 일 | |
-| `created_at` | timestamptz | 작성 시각 | 자동 |
-
-> ⚠️ 배포된 사이트는 누구나 접속할 수 있으므로 **실제 고객 정보는 넣지 않고 가상의 샘플 데이터만** 사용합니다.
-
----
-
-## 2. 최종 결과물
-
-### 기술 스택
-
-| 구분 | 사용 기술 |
-|---|---|
-| 프레임워크 | React (Vite 템플릿) |
-| 빌드 도구 | Vite v8.4.2 (create-vite v9.4.0) |
-| 라우팅 | react-router-dom |
-| 백엔드(BaaS) | Supabase (PostgreSQL, Seoul 리전) — `@supabase/supabase-js` |
-| 언어 | JavaScript (JSX) |
-| 스타일 | 순수 CSS (`src/index.css`) |
-| 배포 | Vercel (GitHub `main` push 시 자동 배포) |
-
-> 💡 정확한 라이브러리 버전은 `npm list react react-dom react-router-dom @supabase/supabase-js`로 확인해 기입합니다.
-
-### 실행 방법 (로컬)
-
-```bash
+실행 방법 (로컬)
 # 1. 저장소 복제
 git clone https://github.com/kimjeongkuk/react-crud-app.git
 cd react-crud-app
@@ -101,16 +139,11 @@ VITE_SUPABASE_PUBLISHABLE_KEY=<publishable 키>
 # 4. 개발 서버 실행
 npm run dev
 # → http://localhost:5173
-```
-
-### 폴더 구조
-
-```
+폴더 구조
 react-crud-app/
 ├─ .env                  # Supabase 주소·키 (Git 제외)
 ├─ .gitignore            # .env 포함 확인 (25번째 줄)
-├─ vercel.json           # SPA 새로고침 404 방지 (모든 경로 → index.html)
-├─ index.html            # lang="ko", 제목 「코칭 상담 기록」
+├─ index.html
 ├─ package.json
 └─ src/
    ├─ main.jsx           # BrowserRouter로 App 감싸기
@@ -143,78 +176,54 @@ react-crud-app/
    └─ lib/
       ├─ supabase.js     # Supabase 클라이언트 (앱 전체 공용)
       └─ sessionsApi.js  # 등록·수정·삭제 함수
-```
+3. 과제 목표 — 스스로 설명하기
+3-1. 컴포넌트가 왜 필요하고, 어떤 기준으로 쪼갰나?
+왜: 버튼·로딩 표시·입력칸처럼 여러 화면에서 반복되는 모양을 한 번 만들어 재사용하면, 수정할 때 한 곳만 고치면 되고 화면마다 모양이 통일됩니다.
+쪼갠 기준:
+기준	폴더	예
+주소(URL) 하나에 대응하는 화면	pages/	SessionListPage, SessionDetailPage
+두 곳 이상에서 쓰이는 UI 조각	components/	Button, Loading, Input
+모든 페이지에 공통인 틀	components/Layout.jsx	헤더 + Outlet
+화면을 그리지 않는 로직·설정	hooks/, lib/	lib/supabase.js
+3-2. props와 state의 차이, 상태를 어디에 두었나?
+props	state
+누가 정하나	부모가 넘겨줌	컴포넌트 자신이 기억
+바꿀 수 있나	받는 쪽에서는 읽기 전용	setState로 변경 → 다시 렌더링
+비유	주문서	요리사의 메모
+상향(끌어올리기): Input은 값을 스스로 기억하지 않고, 부모 페이지의 state를 value·onChange props로 받습니다 → controlled input
+하향(내려주기): 부모의 state(title, category 등)를 SessionCard에 session prop으로 내려주면, 입력하는 즉시 카드가 바뀝니다.
+3-3. useEffect는 언제 실행되고 데이터 요청과 어떤 관계인가?
+useEffect(() => { ... }, []) — 화면이 처음 나타난 직후 한 번 실행됩니다. ([] = 의존성 없음)
+렌더링 중에 바로 데이터를 요청하면 요청 → state 변경 → 다시 렌더링 → 또 요청… 의 반복이 생길 수 있어, 데이터 요청은 useEffect 안에서 합니다.
+4단계 연결 테스트(SessionListPage)에서 useEffect 안에서 supabase.from("sessions").select("*")를 호출해 3건을 불러왔습니다.
+5단계: 커스텀 훅 useSessionDetail(id)는 useCallback(..., [id])로 만든 요청 함수를 useEffect 의존성에 두어, 주소의 id가 바뀔 때마다 다시 요청합니다.
+3-4. 비동기 흐름의 로딩/성공/실패/빈 상태를 어떻게 표현했나?
+상태	조건	표시 컴포넌트
+로딩	응답을 기다리는 중	<Loading /> — 회전 스피너 + 문구
+실패	요청 에러	<ErrorState onRetry={...} /> — 에러 문구 + 「다시 시도」
+빈 상태	성공했지만 0건	<EmptyState /> — 📭 안내 문구
+성공	데이터 1건 이상	<SessionList /> 카드 목록
+(상세) 없는 번호	maybeSingle() 결과 null	<EmptyState> "N번 상담 기록을 찾을 수 없습니다"
+같은 UI 패턴을 페이지마다 따로 만들지 않고 재사용 컴포넌트 3개로 통일했습니다.
 
----
-
-## 3. 과제 목표 — 스스로 설명하기
-
-### 3-1. 컴포넌트가 왜 필요하고, 어떤 기준으로 쪼갰나?
-- **왜:** 버튼·로딩 표시·입력칸처럼 여러 화면에서 반복되는 모양을 **한 번 만들어 재사용**하면, 수정할 때 한 곳만 고치면 되고 화면마다 모양이 통일됩니다.
-- **쪼갠 기준:**
-
-| 기준 | 폴더 | 예 |
-|---|---|---|
-| **주소(URL) 하나에 대응하는 화면** | `pages/` | `SessionListPage`, `SessionDetailPage` |
-| **두 곳 이상에서 쓰이는 UI 조각** | `components/` | `Button`, `Loading`, `Input` |
-| **모든 페이지에 공통인 틀** | `components/Layout.jsx` | 헤더 + `Outlet` |
-| **화면을 그리지 않는 로직·설정** | `hooks/`, `lib/` | `lib/supabase.js` |
-
-### 3-2. props와 state의 차이, 상태를 어디에 두었나?
-
-| | props | state |
-|---|---|---|
-| 누가 정하나 | **부모**가 넘겨줌 | 컴포넌트 **자신**이 기억 |
-| 바꿀 수 있나 | 받는 쪽에서는 읽기 전용 | `setState`로 변경 → 다시 렌더링 |
-| 비유 | 주문서 | 요리사의 메모 |
-
-- **상향(끌어올리기):** `Input`은 값을 스스로 기억하지 않고, 부모 페이지의 state를 `value`·`onChange` props로 받습니다 → **controlled input**
-- **하향(내려주기):** 부모의 state(`title`, `category` 등)를 `SessionCard`에 `session` prop으로 내려주면, 입력하는 즉시 카드가 바뀝니다.
-
-### 3-3. useEffect는 언제 실행되고 데이터 요청과 어떤 관계인가?
-- `useEffect(() => { ... }, [])` — 화면이 **처음 나타난 직후 한 번** 실행됩니다. (`[]` = 의존성 없음)
-- 렌더링 중에 바로 데이터를 요청하면 요청 → state 변경 → 다시 렌더링 → 또 요청… 의 반복이 생길 수 있어, **데이터 요청은 useEffect 안에서** 합니다.
-- 4단계 연결 테스트(`SessionListPage`)에서 `useEffect` 안에서 `supabase.from("sessions").select("*")`를 호출해 3건을 불러왔습니다.
-- 5단계: 커스텀 훅 `useSessionDetail(id)`는 `useCallback(..., [id])`로 만든 요청 함수를 useEffect 의존성에 두어, **주소의 id가 바뀔 때마다 다시 요청**합니다.
-
-### 3-4. 비동기 흐름의 로딩/성공/실패/빈 상태를 어떻게 표현했나?
-
-| 상태 | 조건 | 표시 컴포넌트 |
-|---|---|---|
-| 로딩 | 응답을 기다리는 중 | `<Loading />` — 회전 스피너 + 문구 |
-| 실패 | 요청 에러 | `<ErrorState onRetry={...} />` — 에러 문구 + 「다시 시도」 |
-| 빈 상태 | 성공했지만 0건 | `<EmptyState />` — 📭 안내 문구 |
-| 성공 | 데이터 1건 이상 | `<SessionList />` 카드 목록 |
-| (상세) 없는 번호 | `maybeSingle()` 결과 `null` | `<EmptyState>` "N번 상담 기록을 찾을 수 없습니다" |
-
-> 같은 UI 패턴을 페이지마다 따로 만들지 않고 **재사용 컴포넌트 3개로 통일**했습니다.
-
-### 3-5. 「하나의 기능」이 라우팅 → 컴포넌트 → 상태 → 이벤트 → 렌더링으로 어떻게 이어지나?
+3-5. 「하나의 기능」이 라우팅 → 컴포넌트 → 상태 → 이벤트 → 렌더링으로 어떻게 이어지나?
 「새 상담 기록 등록」을 예로 들면:
 
-| 단계 | 내용 |
-|---|---|
-| **라우팅** | `/sessions/new` → `SessionNewPage` |
-| **컴포넌트** | `SessionNewPage`가 `SessionForm`에 빈 `initialValues`와 `handleCreate`를 props로 전달. 폼은 `Input`·`Select`·`TextArea`·`Button`·`ErrorState`로 구성 |
-| **상태** | `values`(입력값), `errors`(검증), `submitting`(저장 중), `submitError`(실패) |
-| **이벤트** | 입력 `onChange` → `setValues` / 제출 `onSubmit` → `validate` → `createSession` |
-| **렌더링** | 입력값·에러 문구·「저장 중...」 버튼이 상태에 따라 다시 그려지고, 성공 시 `navigate`로 상세 화면 + ✅ 등록 알림 |
+단계	내용
+라우팅	/sessions/new → SessionNewPage
+컴포넌트	SessionNewPage가 SessionForm에 빈 initialValues와 handleCreate를 props로 전달. 폼은 Input·Select·TextArea·Button·ErrorState로 구성
+상태	values(입력값), errors(검증), submitting(저장 중), submitError(실패)
+이벤트	입력 onChange → setValues / 제출 onSubmit → validate → createSession
+렌더링	입력값·에러 문구·「저장 중...」 버튼이 상태에 따라 다시 그려지고, 성공 시 navigate로 상세 화면 + ✅ 등록 알림
+4. 기능 요구 사항 — 구현 내용과 증적
+4-1. 프로젝트 기본 구성 ✅
+요구사항	구현	상태
+React 프로젝트로 시작	Vite React 템플릿	✅
+pages / components / hooks 또는 lib 분리	4개 폴더 생성	✅
+공통 레이아웃(헤더/네비게이션)	Layout.jsx + Outlet	✅
+단일 핵심 데이터 CRUD 주제	상담 기록(session)	✅
+증적 — 프로젝트 생성 및 설치
 
----
-
-## 4. 기능 요구 사항 — 구현 내용과 증적
-
-### 4-1. 프로젝트 기본 구성 ✅
-
-| 요구사항 | 구현 | 상태 |
-|---|---|---|
-| React 프로젝트로 시작 | Vite React 템플릿 | ✅ |
-| `pages` / `components` / `hooks` 또는 `lib` 분리 | 4개 폴더 생성 | ✅ |
-| 공통 레이아웃(헤더/네비게이션) | `Layout.jsx` + `Outlet` | ✅ |
-| 단일 핵심 데이터 CRUD 주제 | 상담 기록(session) | ✅ |
-
-**증적 — 프로젝트 생성 및 설치**
-```powershell
 PS> node -v
 v26.13.0
 PS> npm -v
@@ -226,17 +235,13 @@ PS> npm install
 PS> npm run dev
   VITE v8.4.2  ready in 375 ms
   ➜  Local:   http://localhost:5173/
-```
+증적 — 라이브러리 설치
 
-**증적 — 라이브러리 설치**
-```powershell
 PS> npm install react-router-dom @supabase/supabase-js
 added 13 packages, and audited 39 packages in 1s
 found 0 vulnerabilities
-```
+증적 — 역할별 폴더 생성
 
-**증적 — 역할별 폴더 생성**
-```powershell
 PS> mkdir src\pages, src\components, src\hooks, src\lib
 PS> ls src
 d-----   assets
@@ -245,10 +250,8 @@ d-----   hooks
 d-----   lib
 d-----   pages
 -a----   App.css / App.jsx / index.css / main.jsx
-```
+증적 — .env 보호 및 첫 커밋
 
-**증적 — `.env` 보호 및 첫 커밋**
-```powershell
 PS> Add-Content .gitignore ".env"
 PS> Select-String -Path .gitignore -Pattern "env"
 .gitignore:25:.env
@@ -258,37 +261,28 @@ PS> git add .
 PS> git commit -m "Feat: Vite 기반 React 프로젝트 초기 구성"
 [master (root-commit) 88d9cb9] Feat: Vite 기반 React 프로젝트 초기 구성
  16 files changed, 2071 insertions(+)
-```
-→ 커밋 목록에 `node_modules`, `.env`가 포함되지 않음을 확인
+→ 커밋 목록에 node_modules, .env가 포함되지 않음을 확인
 
-### 4-2. 라우팅 ✅
+4-2. 라우팅 ✅
+요구사항	구현	상태
+최소 5개 라우트	7개	✅
+목록/상세 라우트	/sessions, /sessions/:id	✅
+Not Found 페이지	path="*" → NotFoundPage	✅
+네비게이션 링크	Layout의 NavLink 4개 (현재 메뉴 노란색 강조)	✅
+주소	화면	파일
+/	홈	HomePage.jsx
+/sessions	상담 기록 목록	SessionListPage.jsx
+/sessions/new	새 기록 등록	SessionNewPage.jsx
+/sessions/:id	기록 상세	SessionDetailPage.jsx
+/sessions/:id/edit	기록 수정	SessionEditPage.jsx
+/about	사용 안내	AboutPage.jsx
+*	404	NotFoundPage.jsx
+증적 — 동작 확인
 
-| 요구사항 | 구현 | 상태 |
-|---|---|---|
-| 최소 5개 라우트 | **7개** | ✅ |
-| 목록/상세 라우트 | `/sessions`, `/sessions/:id` | ✅ |
-| Not Found 페이지 | `path="*"` → `NotFoundPage` | ✅ |
-| 네비게이션 링크 | `Layout`의 `NavLink` 4개 (현재 메뉴 노란색 강조) | ✅ |
-
-| 주소 | 화면 | 파일 |
-|---|---|---|
-| `/` | 홈 | `HomePage.jsx` |
-| `/sessions` | 상담 기록 목록 | `SessionListPage.jsx` |
-| `/sessions/new` | 새 기록 등록 | `SessionNewPage.jsx` |
-| `/sessions/:id` | 기록 상세 | `SessionDetailPage.jsx` |
-| `/sessions/:id/edit` | 기록 수정 | `SessionEditPage.jsx` |
-| `/about` | 사용 안내 | `AboutPage.jsx` |
-| `*` | 404 | `NotFoundPage.jsx` |
-
-**증적 — 동작 확인**
-
-| 확인 | 결과 |
-|---|---|
-| 헤더 메뉴 클릭 | 새로고침 없이 화면 전환, 현재 메뉴 노란색 |
-| `/sessions/123` 직접 입력 | "상담 기록 상세 (id: 123)" — `useParams()`로 id 추출 |
-| `/abcd` 직접 입력 | 404 페이지 + 「홈으로 돌아가기」 |
-
-```powershell
+확인	결과
+헤더 메뉴 클릭	새로고침 없이 화면 전환, 현재 메뉴 노란색
+/sessions/123 직접 입력	"상담 기록 상세 (id: 123)" — useParams()로 id 추출
+/abcd 직접 입력	404 페이지 + 「홈으로 돌아가기」
 PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
 [master aeac1b0] Feat: 라우팅 7개 및 공통 레이아웃 구성
  10 files changed, 113 insertions(+), 239 deletions(-)
@@ -299,38 +293,29 @@ PS> git commit -m "Feat: 라우팅 7개 및 공통 레이아웃 구성"
  create mode 100644 src/pages/SessionEditPage.jsx
  create mode 100644 src/pages/SessionListPage.jsx
  create mode 100644 src/pages/SessionNewPage.jsx
-```
+4-3. 컴포넌트 설계 ✅
+요구사항	구현	상태
+재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐)	11개	✅
+페이지 컴포넌트와 UI 컴포넌트 분리	pages/ ↔ components/	✅
+로딩/에러/빈 상태를 재사용 컴포넌트로 통일	Loading, ErrorState, EmptyState	✅
+#	컴포넌트	주요 props	달라지는 것
+1	Button	variant, disabled, type, onClick	색상(primary/secondary/danger), 비활성화
+2	Loading	message	안내 문구
+3	ErrorState	message, onRetry	문구, 「다시 시도」 버튼 표시 여부
+4	EmptyState	message, children	문구, 추가 버튼
+5	Input	label, value, onChange, error, type, required	에러 시 빨간 테두리+메시지, 날짜 입력
+6	TextArea	label, value, onChange, error, rows	높이, 에러 표시
+7	Select	label, value, onChange, options	선택지 목록
+8	SessionCard	session	카드에 표시되는 기록 내용, 상세 링크
+9	SessionList	sessions	넘겨받은 배열만큼 카드 그리드 표시
+10	SessionForm	initialValues, onSubmit, submitLabel	등록(빈칸)·수정(기존 값) 겸용, 버튼 문구
+11	Notice	message	메시지가 있을 때만 초록 알림 표시
+증적 — 미리보기 화면(/about)에서 확인한 내용
 
-### 4-3. 컴포넌트 설계 ✅
-
-| 요구사항 | 구현 | 상태 |
-|---|---|---|
-| 재사용 컴포넌트 8개 이상 (prop으로 동작·표시가 달라짐) | **11개** | ✅ |
-| 페이지 컴포넌트와 UI 컴포넌트 분리 | `pages/` ↔ `components/` | ✅ |
-| 로딩/에러/빈 상태를 재사용 컴포넌트로 통일 | `Loading`, `ErrorState`, `EmptyState` | ✅ |
-
-| # | 컴포넌트 | 주요 props | 달라지는 것 |
-|---|---|---|---|
-| 1 | `Button` | `variant`, `disabled`, `type`, `onClick` | 색상(primary/secondary/danger), 비활성화 |
-| 2 | `Loading` | `message` | 안내 문구 |
-| 3 | `ErrorState` | `message`, `onRetry` | 문구, 「다시 시도」 버튼 표시 여부 |
-| 4 | `EmptyState` | `message`, `children` | 문구, 추가 버튼 |
-| 5 | `Input` | `label`, `value`, `onChange`, `error`, `type`, `required` | 에러 시 빨간 테두리+메시지, 날짜 입력 |
-| 6 | `TextArea` | `label`, `value`, `onChange`, `error`, `rows` | 높이, 에러 표시 |
-| 7 | `Select` | `label`, `value`, `onChange`, `options` | 선택지 목록 |
-| 8 | `SessionCard` | `session` | 카드에 표시되는 기록 내용, 상세 링크 |
-| 9 | `SessionList` | `sessions` | 넘겨받은 배열만큼 카드 그리드 표시 |
-| 10 | `SessionForm` | `initialValues`, `onSubmit`, `submitLabel` | 등록(빈칸)·수정(기존 값) 겸용, 버튼 문구 |
-| 11 | `Notice` | `message` | 메시지가 있을 때만 초록 알림 표시 |
-
-
-**증적 — 미리보기 화면(`/about`)에서 확인한 내용**
-- 같은 `Button`이 `variant`에 따라 파랑·회색·빨강, `disabled`면 흐리게 표시
-- `Loading` 2개가 `message`에 따라 서로 다른 문구 표시
-- `ErrorState`에 `onRetry`를 넘기면 「다시 시도」 버튼이 나타나고, 클릭 시 부모 함수 실행
-- `Input`이 비어 있으면 빨간 테두리 + "상담 주제를 입력해 주세요." 표시
-
-```powershell
+같은 Button이 variant에 따라 파랑·회색·빨강, disabled면 흐리게 표시
+Loading 2개가 message에 따라 서로 다른 문구 표시
+ErrorState에 onRetry를 넘기면 「다시 시도」 버튼이 나타나고, 클릭 시 부모 함수 실행
+Input이 비어 있으면 빨간 테두리 + "상담 주제를 입력해 주세요." 표시
 PS> git commit -m "Feat: 공통 UI 컴포넌트(Button, Loading, ErrorState, EmptyState) 추가"
 PS> git push
    aeac1b0..441c22a  main -> main
@@ -341,33 +326,25 @@ PS> git commit -m "Feat: 폼·카드 컴포넌트(Input, TextArea, Select, Sessi
  create mode 100644 src/components/TextArea.jsx
 PS> git push
    441c22a..3f9db9c  main -> main
-```
+4-4. 상태 관리 (React 중심) ✅
+요구사항	구현	상태
+폼 입력 상태 (controlled input)	SessionForm의 values state + 공용 handleChange	✅
+목록/상세 데이터 상태	useSessions → sessions, useSessionDetail → session	✅
+로딩/에러 상태	훅의 loading·error → Loading·ErrorState(onRetry=refetch)	✅
+커스텀 훅 1개 이상	useSessions(), useSessionDetail(id) 2개	✅
+4-5. CRUD (Supabase 원격 데이터) ✅
+요구사항	상태
+목록 조회	✅ 카드 3장, 최근 날짜 순 정렬
+상세 조회 (라우트 파라미터)	✅ /sessions/:id → useParams → .eq("id", id)
+등록	✅ 폼 → createSession → 새 기록 상세로 이동 + 알림
+수정	✅ 기존 값이 채워진 폼 → updateSession → 상세로 이동 + 알림
+삭제	✅ 확인창 → deleteSession → 목록으로 이동 + 알림, 카드 갱신
+증적 — Supabase 프로젝트
 
-### 4-4. 상태 관리 (React 중심) ✅
+조직: Free 플랜 / 프로젝트: coaching-log
+리전: Northeast Asia (Seoul) ap-northeast-2 / 상태: Healthy
+증적 — 테이블 생성 SQL (SQL Editor 실행)
 
-| 요구사항 | 구현 | 상태 |
-|---|---|---|
-| 폼 입력 상태 (controlled input) | `SessionForm`의 `values` state + 공용 `handleChange` | ✅ |
-| 목록/상세 데이터 상태 | `useSessions` → `sessions`, `useSessionDetail` → `session` | ✅ |
-| 로딩/에러 상태 | 훅의 `loading`·`error` → `Loading`·`ErrorState(onRetry=refetch)` | ✅ |
-| 커스텀 훅 1개 이상 | `useSessions()`, `useSessionDetail(id)` **2개** | ✅ |
-
-### 4-5. CRUD (Supabase 원격 데이터) ✅
-
-| 요구사항 | 상태 |
-|---|---|
-| 목록 조회 | ✅ 카드 3장, 최근 날짜 순 정렬 |
-| 상세 조회 (라우트 파라미터) | ✅ `/sessions/:id` → `useParams` → `.eq("id", id)` |
-| 등록 | ✅ 폼 → `createSession` → 새 기록 상세로 이동 + 알림 |
-| 수정 | ✅ 기존 값이 채워진 폼 → `updateSession` → 상세로 이동 + 알림 |
-| 삭제 | ✅ 확인창 → `deleteSession` → 목록으로 이동 + 알림, 카드 갱신 |
-
-**증적 — Supabase 프로젝트**
-- 조직: Free 플랜 / 프로젝트: `coaching-log`
-- 리전: **Northeast Asia (Seoul)** `ap-northeast-2` / 상태: Healthy
-
-**증적 — 테이블 생성 SQL (SQL Editor 실행)**
-```sql
 create table public.sessions (
   id bigint generated always as identity primary key,
   client_name text not null,
@@ -387,72 +364,53 @@ create policy "sessions_update" on public.sessions for update to anon using (tru
 create policy "sessions_delete" on public.sessions for delete to anon using (true);
 
 grant select, insert, update, delete on public.sessions to anon;
-```
+증적 — 샘플 데이터 확인
 
-**증적 — 샘플 데이터 확인**
-```sql
 select * from public.sessions;
-```
-| id | client_name | title | session_date | category |
-|---|---|---|---|---|
-| 1 | 샘플전자(가상) | 납기 지연 원인 분석 | 2026-12-01 | 납기 |
-| 2 | 가나정밀(가상) | 제품별 수익성 점검 | 2026-12-05 | 수익성 |
-| 3 | 다라부품(가상) | TOC 사고 프로세스 소개 | 2026-12-10 | TOC |
+id	client_name	title	session_date	category
+1	샘플전자(가상)	납기 지연 원인 분석	2026-12-01	납기
+2	가나정밀(가상)	제품별 수익성 점검	2026-12-05	수익성
+3	다라부품(가상)	TOC 사고 프로세스 소개	2026-12-10	TOC
+→ 3 rows
 
-→ **3 rows**
+증적 — React 앱에서 원격 조회 성공
 
-**증적 — React 앱에서 원격 조회 성공**
-```js
 // src/lib/supabase.js — 앱 전체 공용 접속 창구
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 export const supabase = createClient(supabaseUrl, supabaseKey);
-```
-```powershell
 PS> (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count
 0
-```
-브라우저 `/sessions` 화면:
-```
+브라우저 /sessions 화면:
+
 ✅ Supabase 연결 성공! 상담 기록 3건을 불러왔습니다.
-```
-
-### 4-6. 폼 UX ✅
-
-| 요구사항 | 상태 |
-|---|---|
-| 필수값 검증 (비어 있으면 제출 불가) | ✅ `validate()` — 회사명·상담 주제·상담 날짜·상담 내용 |
-| 에러 메시지를 입력 필드 근처에 표시 | ✅ 빨간 테두리 + 입력칸 바로 아래 문구 |
-| 제출 중 버튼 비활성화 / 진행 표시 | ✅ 「저장 중...」, 「삭제 중...」 |
-| 요청 실패 시 화면에 실패 사실 표시 | ✅ `try/catch` → `ErrorState` 「저장(삭제)에 실패했습니다」 |
-
-### 4-7. React 이벤트 & 렌더링 ✅ (8곳 — 상세는 [PROCESS 7단계](docs/PROCESS.md#7단계-이벤트--상태--렌더링-지점-정리))
-
+4-6. 폼 UX ✅
+요구사항	상태
+필수값 검증 (비어 있으면 제출 불가)	✅ validate() — 회사명·상담 주제·상담 날짜·상담 내용
+에러 메시지를 입력 필드 근처에 표시	✅ 빨간 테두리 + 입력칸 바로 아래 문구
+제출 중 버튼 비활성화 / 진행 표시	✅ 「저장 중...」, 「삭제 중...」
+요청 실패 시 화면에 실패 사실 표시	✅ try/catch → ErrorState 「저장(삭제)에 실패했습니다」
+4-7. React 이벤트 & 렌더링 ✅ (8곳 — 상세는 PROCESS 7단계)
 상태 변경이 렌더링 변화로 이어지는 지점 (최소 3곳):
 
-| # | 이벤트 | 상태 변경 | 렌더링 변화 | 위치 | 상태 |
-|---|---|---|---|---|---|
-| 1 | 상담 주제 입력 | `setTitle` | 카드 제목 실시간 변경 + 에러 메시지 사라짐 | `/about` 미리보기 | ✅ |
-| 2 | 분류 선택 | `setCategory` | 카드 배지 변경 | `/about` 미리보기 | ✅ |
-| 3 | 메모 입력 | `setMemo` | 글자 수 실시간 증가 | `/about` 미리보기 | ✅ |
-| 4 | 분류 필터 변경 | `setFilter` | 카드 목록·건수 라벨 변경, 0건이면 빈 상태 | `/sessions` | ✅ |
-| 5 | 빈 칸으로 제출 | `setErrors` | 빨간 테두리 + 필드 아래 에러 문구 | `/sessions/new` | ✅ |
-| 6 | 「등록하기」 클릭 | `setSubmitting(true)` | 버튼 비활성화 + 「저장 중...」 | `/sessions/new` | ✅ |
-| 7 | 저장 성공 | `navigate(..., { state })` | 상세 화면 + ✅ 알림 | `/sessions/:id` | ✅ |
-| 8 | 「삭제」 확인 | `setDeleting(true)` → 이동 | 「삭제 중...」 → 목록 + ✅ 삭제 알림 | `/sessions` | ✅ |
+#	이벤트	상태 변경	렌더링 변화	위치	상태
+1	상담 주제 입력	setTitle	카드 제목 실시간 변경 + 에러 메시지 사라짐	/about 미리보기	✅
+2	분류 선택	setCategory	카드 배지 변경	/about 미리보기	✅
+3	메모 입력	setMemo	글자 수 실시간 증가	/about 미리보기	✅
+4	분류 필터 변경	setFilter	카드 목록·건수 라벨 변경, 0건이면 빈 상태	/sessions	✅
+5	빈 칸으로 제출	setErrors	빨간 테두리 + 필드 아래 에러 문구	/sessions/new	✅
+6	「등록하기」 클릭	setSubmitting(true)	버튼 비활성화 + 「저장 중...」	/sessions/new	✅
+7	저장 성공	navigate(..., { state })	상세 화면 + ✅ 알림	/sessions/:id	✅
+8	「삭제」 확인	setDeleting(true) → 이동	「삭제 중...」 → 목록 + ✅ 삭제 알림	/sessions	✅
+4-8. 배포 ⏳ 8단계
+요구사항	상태
+외부 접속 가능한 URL (Vercel)	⏳
+GitHub 저장소 URL	✅ https://github.com/kimjeongkuk/react-crud-app
+README에 실행 방법·기술 스택	✅ (2장)
+배포 환경에서 목록/상세/등록/수정/삭제 동작	⏳
+Vercel 대시보드에 Environment Variables 등록	⏳
+증적 — GitHub 원격 저장소 연결
 
-### 4-8. 배포 ✅
-
-| 요구사항 | 상태 |
-|---|---|
-| 외부 접속 가능한 URL (Vercel) | ✅ https://react-crud-app-sandy-nine.vercel.app |
-| GitHub 저장소 URL | ✅ https://github.com/kimjeongkuk/react-crud-app |
-| README에 실행 방법·기술 스택 | ✅ (2장) |
-| 배포 환경에서 목록/상세/등록/수정/삭제 동작 | ✅ 배포 URL에서 전부 확인 (404·새로고침 포함) |
-| Vercel 대시보드에 Environment Variables 등록 | ✅ `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (Production·Preview) |
-
-**증적 — GitHub 원격 저장소 연결**
-```powershell
 PS> git remote set-url origin https://github.com/kimjeongkuk/react-crud-app.git
 PS> git remote -v
 origin  https://github.com/kimjeongkuk/react-crud-app.git (fetch)
@@ -463,218 +421,159 @@ Writing objects: 100% (41/41), 38.12 KiB | 5.45 MiB/s, done.
 To https://github.com/kimjeongkuk/react-crud-app.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
-```
+5. 보너스 과제
+과제	상태
+전역 상태 (Context): 로그인 사용자 / 테마 / 알림 중 1개	⏳
+성능 최적화: useMemo / useCallback / React.memo 중 1개	⏳
+인증: Supabase Auth 로그인 + 보호 라우트	⏳
+6. 개발 환경
+항목	내용
+OS	Windows
+터미널	PowerShell (VS Code 통합 터미널)
+에디터	Visual Studio Code
+브라우저	Microsoft Edge (DevTools Console로 오류 확인)
+Node.js	v26.13.0
+npm	11.20.0
+Vite	v8.4.2
+React	18 이상 (미션 조건) — 정확한 버전은 npm list react로 기입
+Git / GitHub	main 브랜치, 원격 origin
+Supabase	Free 플랜, Seoul 리전
+7. 제약 사항 준수
+제약	준수 내용	상태
+React 기반	Vite React 템플릿	✅
+Supabase 사용	@supabase/supabase-js	✅
+라우팅 존재	react-router-dom, 7개 라우트	✅
+페이지/컴포넌트/훅(lib) 분리	pages/, components/, hooks/, lib/	✅
+백엔드 서버 직접 구현 안 함	Supabase(BaaS)만 사용	✅
+JavaScript 사용 (TS 선택)	JavaScript(JSX)	✅
+API Key는 .env에 저장	VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY	✅
+.gitignore에 .env 포함	.gitignore:25:.env	✅
+API Key를 GitHub에 푸시하지 않음	git status·GitHub 저장소에서 .env 없음 확인	✅
+배포 시 대시보드에 환경변수 등록	⏳ 8단계	⏳
+보안 메모
 
----
+브라우저 앱에는 publishable 키만 사용합니다. secret / service_role 키는 사용하지 않습니다.
+학습용으로 RLS 정책을 「누구나 CRUD 가능」으로 열어 두었기 때문에 가상 데이터만 넣습니다.
+DB 비밀번호는 코드·README·캡처 어디에도 포함하지 않았습니다.
+8. 결과 화면
+캡처 이미지는 docs/screenshots/ 폴더에 저장합니다. (.env 내용이 보이는 화면은 저장하지 않습니다.)
 
-## 5. 보너스 과제
+#	화면	파일	상태
+1	홈 + 공통 헤더	docs/screenshots/01-home.png	⏳ 캡처 저장
+2	404 페이지	docs/screenshots/02-notfound.png	⏳
+3	컴포넌트 미리보기 (버튼·로딩·에러·빈 상태)	docs/screenshots/03-components.png	⏳
+4	폼 미리보기 (입력 → 카드 실시간 변경)	docs/screenshots/04-form-preview.png	⏳
+5	Supabase sessions 테이블 3 rows	docs/screenshots/05-supabase-table.png	⏳
+6	연결 성공 화면	docs/screenshots/06-connect-success.png	⏳
+7	목록(카드 3장) / 필터 TOC / 빈 상태(원가)	docs/screenshots/07-list.png	⏳ 캡처 저장
+8	상세 /sessions/1 / 없는 번호 /sessions/999	docs/screenshots/08-detail.png	⏳ 캡처 저장
+9	등록 폼 검증 에러 / 등록 후 상세 / 수정 알림 / 삭제 확인창 / 삭제 알림	docs/screenshots/09-crud-*.png	⏳ 캡처 저장
+10	배포 URL 접속 화면		⏳ 8단계
+9. 트러블슈팅
+T1. PowerShell에서 npm 실행이 차단됨
+문제: npm -v 실행 시 이 시스템에서 스크립트를 실행할 수 없으므로 npm.ps1 파일을 로드할 수 없습니다 (UnauthorizedAccess)
+원인: Windows 실행 정책이 Restricted라서 npm.ps1 스크립트 실행이 막힘 (node.exe는 프로그램이라 정상 실행)
+확인: Get-ExecutionPolicy → Restricted
+해결: 내 계정에만 허용
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+npm -v   # 11.20.0
+(대안: npm.cmd -v)
+T2. git add 시 LF/CRLF 경고
+문제: warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+원인: Vite가 만든 파일은 LF 줄바꿈, Windows Git의 core.autocrlf 설정이 CRLF로 변환하겠다고 알림
+영향: 경고일 뿐 실행·커밋에 문제 없음 → 그대로 진행
+T3. create-vite 재실행 시 "Target directory is not empty"
+문제: 이미 만든 프로젝트 이름으로 npm create vite@latest를 다시 실행
+원인: 같은 이름의 폴더가 이미 존재
+해결: Cancel operation 선택 (Remove/Ignore를 고르면 기존 프로젝트가 지워지거나 덮어써짐) → cd react-crud-app
+T4. 흰 화면 — does not provide an export named 'default'
+문제: 브라우저가 빈 화면, Console에 The requested module '/src/pages/AboutPage.jsx' does not provide an export named 'default' (at App.jsx:8:8)
+원인: 새 파일을 만들고 코드를 붙여 넣지 않았거나 저장하지 않아 export default가 없음 → App.jsx의 import가 실패해 앱 전체가 멈춤
+확인: F12 → Console에서 문제 파일 이름 확인 (AboutPage → NotFoundPage → SessionDetailPage → SessionNewPage 순서로 하나씩 나타남)
+해결: 각 파일에 코드 붙여 넣기 → 저장(Ctrl+S) → 새로고침
+예방: VS Code File → Auto Save 켜기, 탭의 ● 표시 확인
+T5. git push 실패 — 원격 저장소 미연결 / Repository not found
+문제 1: git push → Either specify the URL from the command-line or configure a remote repository
+원인: git init만 하고 GitHub 원격 저장소를 연결하지 않음
+문제 2: remote: Repository not found.
+원인: 안내 예시의 내아이디를 실제 아이디로 바꾸지 않고 remote add 함
+해결:
+git remote set-url origin https://github.com/kimjeongkuk/react-crud-app.git
+git branch -M main
+git push -u origin main
+(이미 등록된 origin의 주소만 바꿀 때는 remote add가 아니라 set-url)
+T6. ERR_CONNECTION_REFUSED — localhost 연결 거부
+문제: localhost:5173 접속 시 "이 페이지에 연결할 수 없습니다"
+원인: 커밋하면서 터미널을 닫거나 q를 눌러 개발 서버가 꺼짐
+해결: npm run dev로 서버 재실행
+예방: 터미널 2개 사용 — ① npm run dev 전용 ② git 명령 전용
+T7. npm run dev 실패 — vite:command-lock
+문제: Pass --bypass-lock to bypass this check. / plugin: 'vite:command-lock'
+원인: 다른 터미널에서 실행했던 이전 개발 서버(node 프로세스)가 종료되지 않고 백그라운드에 남아 잠금을 유지
+확인:
+PS> Get-Process node
+Handles  NPM(K)  PM(K)   WS(K)  CPU(s)    Id  ProcessName
+    206      20  58192   48920    0.09  4296  node
+    330      64 128892  119616    1.45 11080  node
+해결:
+Stop-Process -Name node
+npm run dev
+(--bypass-lock은 서버가 2개 동시에 떠 혼란을 주므로 사용하지 않음)
+T8. Supabase 요청 실패 — String contains non ISO-8859-1 code point
+문제: 목록 화면에 TypeError: Failed to execute 'set' on 'Headers': String contains non ISO-8859-1 code point.
+원인:
+.env에 예시 문구(여기에_...키)가 한글 그대로 남아 있음 → 키는 HTTP 헤더로 전송되는데 헤더에는 영문·숫자·기호만 허용
+Supabase가 안내한 변수 이름(VITE_SUPABASE_PUBLISHABLE_KEY)과 코드의 변수 이름이 달라 값을 찾지 못함
+확인 (키 값을 노출하지 않는 방법):
+# 변수 이름만 출력
+Get-Content .env | ForEach-Object { ($_ -split '=')[0] }
+# 영문이 아닌 글자가 있는 줄 수
+(Select-String -Path .env -Pattern '[^\x00-\x7F]').Count   # 2 → 문제
+해결: Supabase Connect → React / Vite 화면의 복사 버튼으로 .env 전체를 덮어쓰기 → supabase.js의 변수 이름을 맞춤 → 개발 서버 재시작(.env는 서버 시작 시에만 읽힘)
+(Select-String -Path .env -Pattern '[^\x00-\x7F]').Count   # 0 → 해결
+T9. Supabase SQL 재실행 시 relation "sessions" already exists
+문제: ERROR: 42P07: relation "sessions" already exists
+원인: 같은 SQL을 두 번 실행 — 첫 실행에서 이미 테이블과 데이터가 만들어짐 (두 번째는 첫 줄에서 멈춰 데이터 중복 없음)
+확인: select * from public.sessions; → 3 rows
+해결: 추가 조치 불필요
+T10. JSX 빨간 물결선 — 최상위 요소가 2개
+문제: SessionListPage.jsx에 알림을 추가한 뒤 return 안 전체에 빨간 물결선
+원인: <Notice />를 </section> 바깥에 넣어 return 안의 최상위 요소가 <section>과 <Notice> 2개가 됨 (JSX는 최상위 요소가 하나여야 함)
+해결: <Notice />를 <section> 안쪽 맨 위로 이동 (파일 전체 교체)
+T11. 코드를 바꿨는데 「삭제」 버튼이 안 보임
+문제: 상세 화면 코드를 교체했는데 화면이 그대로
+확인: VS Code 탭의 ●(미저장) 여부, 파일 안에서 Ctrl+F → handleDelete 검색으로 코드 반영 여부 확인
+해결: 저장 후 브라우저 F5 새로고침 → 「삭제」 버튼 표시
+10. 커밋 기록
+전체 목록은 git log --oneline으로 확인합니다.
 
-| 과제 | 상태 |
-|---|---|
-| 전역 상태 (Context): 로그인 사용자 / 테마 / 알림 중 1개 | ⏳ |
-| 성능 최적화: `useMemo` / `useCallback` / `React.memo` 중 1개 | ✅ `useCallback` — `useSessions`·`useSessionDetail`의 요청 함수를 메모이제이션해 useEffect가 불필요하게 다시 실행되지 않게 함 |
-| 인증: Supabase Auth 로그인 + 보호 라우트 | ⏳ |
-
----
-
-## 6. 개발 환경
-
-| 항목 | 내용 |
-|---|---|
-| OS | Windows |
-| 터미널 | PowerShell (VS Code 통합 터미널) |
-| 에디터 | Visual Studio Code |
-| 브라우저 | Microsoft Edge (DevTools Console로 오류 확인) |
-| Node.js | v26.13.0 |
-| npm | 11.20.0 |
-| Vite | v8.4.2 |
-| React | 18 이상 (미션 조건) — 정확한 버전은 `npm list react`로 기입 |
-| Git / GitHub | `main` 브랜치, 원격 `origin` |
-| Supabase | Free 플랜, Seoul 리전 |
-
----
-
-## 7. 제약 사항 준수
-
-| 제약 | 준수 내용 | 상태 |
-|---|---|---|
-| React 기반 | Vite React 템플릿 | ✅ |
-| Supabase 사용 | `@supabase/supabase-js` | ✅ |
-| 라우팅 존재 | react-router-dom, 7개 라우트 | ✅ |
-| 페이지/컴포넌트/훅(lib) 분리 | `pages/`, `components/`, `hooks/`, `lib/` | ✅ |
-| 백엔드 서버 직접 구현 안 함 | Supabase(BaaS)만 사용 | ✅ |
-| JavaScript 사용 (TS 선택) | JavaScript(JSX) | ✅ |
-| API Key는 `.env`에 저장 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | ✅ |
-| `.gitignore`에 `.env` 포함 | `.gitignore:25:.env` | ✅ |
-| API Key를 GitHub에 푸시하지 않음 | `git status`·GitHub 저장소에서 `.env` 없음 확인 | ✅ |
-| 배포 시 대시보드에 환경변수 등록 | Vercel Environment Variables | ✅ |
-
-**보안 메모**
-- 브라우저 앱에는 **publishable 키만** 사용합니다. `secret` / `service_role` 키는 사용하지 않습니다.
-- 학습용으로 RLS 정책을 「누구나 CRUD 가능」으로 열어 두었기 때문에 **가상 데이터만** 넣습니다.
-- DB 비밀번호는 코드·README·캡처 어디에도 포함하지 않았습니다.
-
----
-
-## 8. 결과 화면
-
-> 캡처 이미지는 `docs/screenshots/` 폴더에 저장합니다. (`.env` 내용이 보이는 화면은 저장하지 않습니다.)
-
-| # | 화면 | 파일 | 상태 |
-|---|---|---|---|
-| 1 | 홈 + 공통 헤더 | `docs/screenshots/01-home.png` | ⏳ 캡처 저장 |
-| 2 | 404 페이지 | `docs/screenshots/02-notfound.png` | ⏳ |
-| 3 | 컴포넌트 미리보기 (버튼·로딩·에러·빈 상태) — 개발 중 `/about` 임시 화면 | `docs/screenshots/03-components.png` | ⏳ |
-| 4 | 폼 미리보기 (입력 → 카드 실시간 변경) — 개발 중 `/about` 임시 화면 | `docs/screenshots/04-form-preview.png` | ⏳ |
-| 5 | Supabase `sessions` 테이블 3 rows | `docs/screenshots/05-supabase-table.png` | ⏳ |
-| 6 | 연결 성공 화면 | `docs/screenshots/06-connect-success.png` | ⏳ |
-| 7 | 목록(카드 3장) / 필터 TOC / 빈 상태(원가) | `docs/screenshots/07-list.png` | ⏳ 캡처 저장 |
-| 8 | 상세 `/sessions/1` / 없는 번호 `/sessions/999` | `docs/screenshots/08-detail.png` | ⏳ 캡처 저장 |
-| 9 | 등록 폼 검증 에러 / 등록 후 상세 / 수정 알림 / 삭제 확인창 / 삭제 알림 | `docs/screenshots/09-crud-*.png` | ⏳ 캡처 저장 |
-| 10 | 배포 URL 목록(카드 4장) / 안내 화면 | `docs/screenshots/10-deploy.png` | ⏳ 캡처 저장 |
-
-<!-- 이미지 삽입 예: ![홈 화면](docs/screenshots/01-home.png) -->
-
----
-
-## 9. 트러블슈팅
-
-### T1. PowerShell에서 `npm` 실행이 차단됨
-- **문제:** `npm -v` 실행 시 `이 시스템에서 스크립트를 실행할 수 없으므로 npm.ps1 파일을 로드할 수 없습니다` (UnauthorizedAccess)
-- **원인:** Windows 실행 정책이 `Restricted`라서 `npm.ps1` 스크립트 실행이 막힘 (`node.exe`는 프로그램이라 정상 실행)
-- **확인:** `Get-ExecutionPolicy` → `Restricted`
-- **해결:** 내 계정에만 허용
-  ```powershell
-  Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-  npm -v   # 11.20.0
-  ```
-  (대안: `npm.cmd -v`)
-
-### T2. `git add` 시 LF/CRLF 경고
-- **문제:** `warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it`
-- **원인:** Vite가 만든 파일은 LF 줄바꿈, Windows Git의 `core.autocrlf` 설정이 CRLF로 변환하겠다고 알림
-- **영향:** 경고일 뿐 실행·커밋에 문제 없음 → 그대로 진행
-
-### T3. `create-vite` 재실행 시 "Target directory is not empty"
-- **문제:** 이미 만든 프로젝트 이름으로 `npm create vite@latest`를 다시 실행
-- **원인:** 같은 이름의 폴더가 이미 존재
-- **해결:** **Cancel operation** 선택 (Remove/Ignore를 고르면 기존 프로젝트가 지워지거나 덮어써짐) → `cd react-crud-app`
-
-### T4. 흰 화면 — `does not provide an export named 'default'`
-- **문제:** 브라우저가 빈 화면, Console에
-  `The requested module '/src/pages/AboutPage.jsx' does not provide an export named 'default' (at App.jsx:8:8)`
-- **원인:** 새 파일을 만들고 코드를 붙여 넣지 않았거나 저장하지 않아 `export default`가 없음 → `App.jsx`의 `import`가 실패해 앱 전체가 멈춤
-- **확인:** F12 → Console에서 문제 파일 이름 확인 (AboutPage → NotFoundPage → SessionDetailPage → SessionNewPage 순서로 하나씩 나타남)
-- **해결:** 각 파일에 코드 붙여 넣기 → 저장(`Ctrl+S`) → 새로고침
-- **예방:** VS Code **File → Auto Save** 켜기, 탭의 ● 표시 확인
-
-### T5. `git push` 실패 — 원격 저장소 미연결 / `Repository not found`
-- **문제 1:** `git push` → `Either specify the URL from the command-line or configure a remote repository`
-  - **원인:** `git init`만 하고 GitHub 원격 저장소를 연결하지 않음
-- **문제 2:** `remote: Repository not found.`
-  - **원인:** 안내 예시의 `내아이디`를 실제 아이디로 바꾸지 않고 `remote add` 함
-- **해결:**
-  ```powershell
-  git remote set-url origin https://github.com/kimjeongkuk/react-crud-app.git
-  git branch -M main
-  git push -u origin main
-  ```
-  (이미 등록된 origin의 주소만 바꿀 때는 `remote add`가 아니라 `set-url`)
-
-### T6. `ERR_CONNECTION_REFUSED` — localhost 연결 거부
-- **문제:** `localhost:5173` 접속 시 "이 페이지에 연결할 수 없습니다"
-- **원인:** 커밋하면서 터미널을 닫거나 `q`를 눌러 **개발 서버가 꺼짐**
-- **해결:** `npm run dev`로 서버 재실행
-- **예방:** 터미널 2개 사용 — ① `npm run dev` 전용 ② git 명령 전용
-
-### T7. `npm run dev` 실패 — `vite:command-lock`
-- **문제:** `Pass --bypass-lock to bypass this check.` / `plugin: 'vite:command-lock'`
-- **원인:** 다른 터미널에서 실행했던 이전 개발 서버(node 프로세스)가 종료되지 않고 백그라운드에 남아 잠금을 유지
-- **확인:**
-  ```powershell
-  PS> Get-Process node
-  Handles  NPM(K)  PM(K)   WS(K)  CPU(s)    Id  ProcessName
-      206      20  58192   48920    0.09  4296  node
-      330      64 128892  119616    1.45 11080  node
-  ```
-- **해결:**
-  ```powershell
-  Stop-Process -Name node
-  npm run dev
-  ```
-  (`--bypass-lock`은 서버가 2개 동시에 떠 혼란을 주므로 사용하지 않음)
-
-### T8. Supabase 요청 실패 — `String contains non ISO-8859-1 code point`
-- **문제:** 목록 화면에 `TypeError: Failed to execute 'set' on 'Headers': String contains non ISO-8859-1 code point.`
-- **원인:**
-  1. `.env`에 예시 문구(`여기에_...키`)가 한글 그대로 남아 있음 → 키는 HTTP 헤더로 전송되는데 헤더에는 영문·숫자·기호만 허용
-  2. Supabase가 안내한 변수 이름(`VITE_SUPABASE_PUBLISHABLE_KEY`)과 코드의 변수 이름이 달라 값을 찾지 못함
-- **확인 (키 값을 노출하지 않는 방법):**
-  ```powershell
-  # 변수 이름만 출력
-  Get-Content .env | ForEach-Object { ($_ -split '=')[0] }
-  # 영문이 아닌 글자가 있는 줄 수
-  (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count   # 2 → 문제
-  ```
-- **해결:** Supabase **Connect → React / Vite** 화면의 복사 버튼으로 `.env` 전체를 덮어쓰기 → `supabase.js`의 변수 이름을 맞춤 → **개발 서버 재시작**(`.env`는 서버 시작 시에만 읽힘)
-  ```powershell
-  (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count   # 0 → 해결
-  ```
-
-### T9. Supabase SQL 재실행 시 `relation "sessions" already exists`
-- **문제:** `ERROR: 42P07: relation "sessions" already exists`
-- **원인:** 같은 SQL을 두 번 실행 — 첫 실행에서 이미 테이블과 데이터가 만들어짐 (두 번째는 첫 줄에서 멈춰 데이터 중복 없음)
-- **확인:** `select * from public.sessions;` → 3 rows
-- **해결:** 추가 조치 불필요
-
-### T10. JSX 빨간 물결선 — 최상위 요소가 2개
-- **문제:** `SessionListPage.jsx`에 알림을 추가한 뒤 return 안 전체에 빨간 물결선
-- **원인:** `<Notice />`를 `</section>` **바깥**에 넣어 return 안의 최상위 요소가 `<section>`과 `<Notice>` 2개가 됨 (JSX는 최상위 요소가 하나여야 함)
-- **해결:** `<Notice />`를 `<section>` 안쪽 맨 위로 이동 (파일 전체 교체)
-
-### T11. 코드를 바꿨는데 「삭제」 버튼이 안 보임
-- **문제:** 상세 화면 코드를 교체했는데 화면이 그대로
-- **확인:** VS Code 탭의 ●(미저장) 여부, 파일 안에서 `Ctrl+F` → `handleDelete` 검색으로 코드 반영 여부 확인
-- **해결:** 저장 후 브라우저 `F5` 새로고침 → 「삭제」 버튼 표시
-
-### T12. Vercel — 환경변수 중복으로 「Create Project」 진행 안 됨
-- **문제:** `Environment variable "VITE_SUPABASE_PUBLISHABLE_KEY" is invalid` / `A variable with the name ... already exists for the targets production and preview`
-- **원인:** `.env` 두 줄을 붙여 넣어 자동 등록된 변수를 수동으로 한 번 더 입력해 이름이 중복됨
-- **해결:** 중복 줄을 「—」로 삭제 → Create Project → Deploy
-
-### T13. 배포 사이트 대신 localhost를 보고 있었음
-- **문제:** 배포 확인 중 `ERR_CONNECTION_REFUSED`
-- **원인:** 브라우저 탭이 `localhost:5173`(내 PC 개발 서버, 꺼져 있음)
-- **해결:** 주소가 `vercel.app`인 탭에서 확인 — 배포 사이트는 내 PC와 무관하게 항상 열림
-
-### T14. 한국어 문구가 다르게 보임 (Chrome 자동 번역)
-- **문제:** 배포 사이트 홈 문구가 「제조기업…액션」이 아니라 「기술기업…조치」로 표시
-- **원인:** Vite 기본 `index.html`이 `<html lang="en">` → Chrome이 영어 페이지로 판단해 한국어를 자동 번역
-- **해결:** `<html lang="ko">`, `<title>코칭 상담 기록</title>`로 수정 → push → 자동 재배포
-
-### T15. 헤더 위에 `<` 한 글자가 보임
-- **원인:** `index.html` 수정 중 꺾쇠 하나가 남음
-- **해결:** `index.html` 전체를 올바른 내용으로 교체
-
----
-
-## 10. 커밋 기록
-
-> 전체 목록은 `git log --oneline`으로 확인합니다.
-
-| 해시 | 메시지 | 단계 |
-|---|---|---|
-| `88d9cb9` | Feat: Vite 기반 React 프로젝트 초기 구성 | 1 |
-| (확인 필요) | Feat: 홈 페이지 컴포넌트 추가 | 2 |
-| `aeac1b0` | Feat: 라우팅 7개 및 공통 레이아웃 구성 | 2 |
-| `441c22a` | Feat: 공통 UI 컴포넌트(Button, Loading, ErrorState, EmptyState) 추가 | 3 |
-| `3f9db9c` | Feat: 폼·카드 컴포넌트(Input, TextArea, Select, SessionCard) 추가 | 3 |
-| (확인 필요) | Feat: Supabase 클라이언트 설정 및 연결 테스트 | 4 |
-| `7f0e281` (확인 필요) | Docs: README 및 작업 과정 기록(PROCESS.md) 작성 | 문서 |
-| `1b26c1e` | Feat: 커스텀 훅(useSessions, useSessionDetail)으로 목록·상세 조회 구현 | 5 |
-| `e17a6d3` | Feat: 상담 기록 등록 폼(검증·제출 중 상태) 구현 | 6 |
-| `957e0b9` | Feat: 상담 기록 수정 기능 구현 (등록 폼 재사용) | 6 |
-| `b54ff15` | Feat: 상담 기록 삭제 및 성공 알림(Notice) 구현 - CRUD 완성 | 6 |
-| `2519a15` | Chore: SPA 새로고침 404 방지를 위한 vercel.json 추가 | 8 |
-| `b1edbcf` | Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리 | 8 |
-| `7b9b72a` | Fix: index.html에 남은 불필요한 문자 제거 | 8 |
+해시	메시지	단계
+88d9cb9	Feat: Vite 기반 React 프로젝트 초기 구성	1
+(확인 필요)	Feat: 홈 페이지 컴포넌트 추가	2
+aeac1b0	Feat: 라우팅 7개 및 공통 레이아웃 구성	2
+441c22a	Feat: 공통 UI 컴포넌트(Button, Loading, ErrorState, EmptyState) 추가	3
+3f9db9c	Feat: 폼·카드 컴포넌트(Input, TextArea, Select, SessionCard) 추가	3
+(확인 필요)	Feat: Supabase 클라이언트 설정 및 연결 테스트	4
+7f0e281 (확인 필요)	Docs: README 및 작업 과정 기록(PROCESS.md) 작성	문서
+1b26c1e	Feat: 커스텀 훅(useSessions, useSessionDetail)으로 목록·상세 조회 구현	5
+e17a6d3	Feat: 상담 기록 등록 폼(검증·제출 중 상태) 구현	6
+957e0b9	Feat: 상담 기록 수정 기능 구현 (등록 폼 재사용)	6
+b54ff15	Feat: 상담 기록 삭제 및 성공 알림(Notice) 구현 - CRUD 완성	6
+Releases
+No releases published
+Create a new release
+Packages
+No packages published
+Publish your first package
+Contributors
+1
+ (1)
+@kimjeongkuk
+kimjeongkuk
+Languages
+JavaScript
+81.1%
+CSS
+17.8%
+HTML
+1.1%
