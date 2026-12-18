@@ -518,22 +518,31 @@ branch 'main' set up to track 'origin/main'.
 
 ## 8. 결과 화면
 
-> 캡처 이미지는 `docs/screenshots/` 폴더에 저장합니다. (`.env` 내용이 보이는 화면은 저장하지 않습니다.)
+> 배포 사이트(https://react-crud-app-sandy-nine.vercel.app)에서 캡처한 화면입니다. 이미지는 `docs/screenshots/`에 있습니다.
 
-| # | 화면 | 파일 | 상태 |
-|---|---|---|---|
-| 1 | 홈 + 공통 헤더 | `docs/screenshots/01-home.png` | ⏳ 캡처 저장 |
-| 2 | 404 페이지 | `docs/screenshots/02-notfound.png` | ⏳ |
-| 3 | 컴포넌트 미리보기 (버튼·로딩·에러·빈 상태) — 개발 중 `/about` 임시 화면 | `docs/screenshots/03-components.png` | ⏳ |
-| 4 | 폼 미리보기 (입력 → 카드 실시간 변경) — 개발 중 `/about` 임시 화면 | `docs/screenshots/04-form-preview.png` | ⏳ |
-| 5 | Supabase `sessions` 테이블 3 rows | `docs/screenshots/05-supabase-table.png` | ⏳ |
-| 6 | 연결 성공 화면 | `docs/screenshots/06-connect-success.png` | ⏳ |
-| 7 | 목록(카드 3장) / 필터 TOC / 빈 상태(원가) | `docs/screenshots/07-list.png` | ⏳ 캡처 저장 |
-| 8 | 상세 `/sessions/1` / 없는 번호 `/sessions/999` | `docs/screenshots/08-detail.png` | ⏳ 캡처 저장 |
-| 9 | 등록 폼 검증 에러 / 등록 후 상세 / 수정 알림 / 삭제 확인창 / 삭제 알림 | `docs/screenshots/09-crud-*.png` | ⏳ 캡처 저장 |
-| 10 | 배포 URL 목록(카드 4장) / 안내 화면 | `docs/screenshots/10-deploy.png` | ⏳ 캡처 저장 |
+### 8-1. 홈 + 공통 헤더
+![홈 화면](docs/screenshots/01-home.png)
 
-<!-- 이미지 삽입 예: ![홈 화면](docs/screenshots/01-home.png) -->
+### 8-2. 목록 — 카드 목록과 분류 필터
+![목록 화면](docs/screenshots/02-list.png)
+
+### 8-3. 빈 상태 — 해당 분류의 기록이 없을 때
+![빈 상태](docs/screenshots/03-empty.png)
+
+### 8-4. 상세 — 라우트 파라미터(`/sessions/:id`)로 조회
+![상세 화면](docs/screenshots/04-detail.png)
+
+### 8-5. 등록 폼 — 필수값 검증 에러
+![폼 검증 에러](docs/screenshots/05-form-validation.png)
+
+### 8-6. 수정 저장 후 — 성공 알림
+![수정 성공 알림](docs/screenshots/06-notice.png)
+
+### 8-7. 삭제 — 확인창
+![삭제 확인창](docs/screenshots/07-delete-confirm.png)
+
+### 8-8. 404 페이지
+![404 페이지](docs/screenshots/08-notfound.png)
 
 ---
 
@@ -655,6 +664,12 @@ branch 'main' set up to track 'origin/main'.
 ### T15. 헤더 위에 `<` 한 글자가 보임
 - **원인:** `index.html` 수정 중 꺾쇠 하나가 남음
 - **해결:** `index.html` 전체를 올바른 내용으로 교체
+
+### T16. `/sessions/abcd` 접근 시 DB 에러 표시
+- **문제:** 숫자가 아닌 주소(`/sessions/abcd`)로 접근하면 `기록을 불러오지 못했습니다. (invalid input syntax for type bigint: "abcd")`
+- **원인:** `/sessions/:id` 라우트에 걸려 `id="abcd"`로 Supabase에 조회 → `id` 열은 숫자(bigint)라 DB가 에러 반환
+- **해결:** `useSessionDetail`에서 요청 전에 `/^\d+$/.test(id)`로 숫자인지 검사 → 숫자가 아니면 DB에 묻지 않고 `session = null` → 「abcd번 상담 기록을 찾을 수 없습니다」 빈 상태로 처리
+- **구분:** `/abcd`처럼 어떤 라우트에도 맞지 않는 주소는 `path="*"` → 404 페이지
 
 ---
 
