@@ -1412,9 +1412,127 @@ git commit -m "Feat: 상담 기록 삭제 및 성공 알림(Notice) 구현 - CRU
 
 ---
 
-## 8단계 이후
-⏳ 진행하면서 같은 형식으로 추가합니다.
-- 8단계: Vercel 배포 + 환경변수 등록 + 최종 점검
+## 8단계. Vercel 배포 + 최종 점검
+
+### ① 개념
+- **배포**: 내 컴퓨터(`localhost:5173`)에서만 열리던 앱을 인터넷 주소로 올려 누구나 접속하게 하는 것
+
+| 주소 | 어디서 실행 | 내 컴퓨터를 끄면 |
+|---|---|---|
+| `localhost:5173` | 내 컴퓨터 (`npm run dev`) | 안 열림 |
+| `https://react-crud-app-sandy-nine.vercel.app` | Vercel 서버 | 항상 열림 |
+
+- **SPA 새로고침 404 문제**: 배포 서버는 `/sessions/1`을 "그 이름의 파일"로 찾다가 없으면 404를 냄 → `vercel.json`의 rewrites로 **모든 주소를 `index.html`로 보내고**, React Router가 화면을 고르게 함 (개발 서버에서는 Vite가 자동 처리)
+- **환경변수**: `.env`는 GitHub에 올리지 않았으므로 Vercel에는 없음 → **Vercel 화면에서 따로 등록**해야 배포 사이트가 Supabase에 연결됨 (빌드할 때 코드에 넣어지므로 등록 후 배포해야 반영)
+- **자동 배포(CI/CD)**: Vercel이 GitHub 저장소를 지켜보다가 `main`에 push가 올라오면 자동으로 다시 빌드·배포
+- **`<html lang="ko">`**: 페이지 언어를 알려 줌. `en`으로 두면 Chrome이 영어 페이지로 착각해 한국어를 자동 번역(「제조기업」→「기술기업」)함
+
+### ② 한 일
+```powershell
+# 1) SPA 새로고침 404 방지 설정 (프로젝트 루트에 생성)
+New-Item vercel.json
+git add .
+git commit -m "Chore: SPA 새로고침 404 방지를 위한 vercel.json 추가"   # 2519a15
+git push
+```
+2) **Vercel 가입**: vercel.com → Sign Up → Hobby(무료) → Continue with GitHub
+3) **GitHub 연결**: Import Project → GitHub → 이메일 6자리 코드 본인 확인 → Authorize Vercel → Install(저장소 선택: `react-crud-app`)
+4) **Import** `kimjeongkuk/react-crud-app` (`main`) → Application Preset **Vite**, Root `./` 자동 인식
+5) **Environment Variables** 2개 등록 (Production and Preview)
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+   - `.env` 두 줄을 Key 칸에 붙여 넣으면 자동으로 나뉘어 등록됨
+6) **Create Project** → **Deploy** → 「Deployed to Production」(7초)
+7) 다듬기 후 push → 자동 재배포
+```powershell
+git commit -m "Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리"   # b1edbcf
+git commit -m "Fix: index.html에 남은 불필요한 문자 제거"                # 7b9b72a
+```
+
+### ③ 작성한 코드
+
+**`vercel.json`**
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}
+```
+
+**`index.html`**
+```html
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>코칭 상담 기록</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+```
+
+**`src/pages/AboutPage.jsx`** (임시 미리보기 → 실제 안내 화면)
+```jsx
+// 안내 화면: 서비스 사용법과 기술 스택 소개
+export default function AboutPage() {
+  return (
+    <section>
+      <h1>사용 안내</h1>
+      <p>제조기업 코칭 상담 내용과 다음 할 일을 기록·관리하는 서비스입니다.</p>
+      <h2>사용 방법</h2>
+      <ol>
+        <li><b>새 기록</b>: 회사명·상담 주제·날짜·분류·내용을 입력해 등록합니다.</li>
+        <li><b>목록</b>: 분류 필터(납기·원가·수익성·TOC·기타)로 기록을 골라 봅니다.</li>
+        <li><b>상세</b>: 카드를 누르면 상담 내용과 다음 할 일을 확인합니다.</li>
+        <li><b>수정·삭제</b>: 상세 화면의 버튼으로 기록을 고치거나 지웁니다.</li>
+      </ol>
+      <h2>기술 스택</h2>
+      <ul>
+        <li>React + Vite, React Router</li>
+        <li>Supabase (PostgreSQL) — 원격 데이터 CRUD</li>
+        <li>Vercel 배포</li>
+      </ul>
+      <p className="note">※ 학습용 서비스로, 모든 데이터는 가상의 샘플입니다.</p>
+    </section>
+  );
+}
+```
+
+### ④ 확인 (배포 URL에서)
+| 해 본 것 | 결과 |
+|---|---|
+| `/sessions` | 카드 4장 — **배포 환경에서 Supabase 연결 성공** (환경변수 정상) |
+| 넓은 화면 | 카드 2열 배치 (`auto-fill` 그리드) |
+| 새 기록 등록 → 수정 → 삭제 | 각각 ✅ 알림, 삭제 후 다시 4건 — **배포 환경 CRUD 정상** |
+| `/abcd` | 404 페이지 |
+| 상세 화면에서 `F5` | 같은 화면 유지 (`vercel.json`) |
+| `/about` (push 후) | 새 안내 화면, 탭 제목 「코칭 상담 기록」, 자동 번역 없음 — **자동 재배포 확인** |
+
+### ⑤ 실수와 해결
+| 문제 | 원인 | 해결 |
+|---|---|---|
+| Vercel 첫 화면에서 「Deploy」 → `Invalid repository URL` | 저장소 URL 입력칸을 빈 채로 누름 | 입력칸은 쓰지 않고 아래 **GitHub** 버튼으로 연결 → 목록에서 Import |
+| 「Verify to Connect」 | GitHub 연결 전 본인 확인 | Send Code → 이메일의 6자리 코드 입력 (코드는 공유하지 않음) |
+| 「Install the GitHub application」 | Vercel GitHub 앱 미설치 | Install → **저장소 선택: react-crud-app** (모든 저장소보다 안전) |
+| 「Create Project」가 진행 안 됨 — `Environment variable "VITE_SUPABASE_PUBLISHABLE_KEY" is invalid` / `already exists` | `.env` 붙여 넣기로 자동 등록된 변수를 **수동으로 또 입력**해 중복 | 중복 줄을 「—」로 삭제 → Create Project → Deploy |
+| 배포 사이트를 열었다고 생각했는데 `ERR_CONNECTION_REFUSED` | `localhost:5173` 탭을 보고 있었음 (내 PC 서버 꺼짐) | 주소가 `vercel.app`인지 확인, localhost 탭은 닫기 |
+| 미리보기 썸네일 글자가 □□ | Vercel 썸네일 촬영 서버에 한글 글꼴 없음 | 실제 사이트는 정상 — 조치 불필요 |
+| 홈 문구가 「제조기업」→「기술기업」으로 보임 | `index.html`이 `lang="en"` → Chrome 자동 번역 | `lang="ko"`로 변경 |
+| 헤더 위에 `<` 한 글자 | `index.html` 수정 중 꺾쇠가 남음 | `index.html` 전체 교체 |
+
+### ⑥ 예상 질문
+- **Q. 배포는 어떻게 했나요?**
+  A. GitHub 저장소를 Vercel에 연결(Import)했고, Vite 프리셋으로 빌드됩니다. Supabase 주소와 키는 Vercel 대시보드의 Environment Variables에 등록했습니다. 이후에는 `main`에 push하면 자동으로 다시 배포됩니다.
+- **Q. `.env`를 GitHub에 안 올렸는데 배포 사이트는 어떻게 Supabase에 접속하나요?**
+  A. Vercel 대시보드에 같은 이름의 환경변수를 따로 등록했기 때문입니다. Vite가 빌드할 때 `import.meta.env.VITE_...` 자리에 그 값을 넣습니다.
+- **Q. `vercel.json`은 왜 필요한가요?**
+  A. SPA는 HTML이 하나라서, `/sessions/1` 같은 주소로 바로 들어오거나 새로고침하면 서버가 그 파일을 찾지 못해 404를 냅니다. 모든 주소를 `index.html`로 돌려보내면 React Router가 주소에 맞는 화면을 그립니다.
+- **Q. 배포 환경에서 기능이 모두 동작하나요?**
+  A. 배포 URL에서 목록·상세 조회, 등록·수정·삭제, 404 처리, 새로고침을 모두 확인했습니다.
 
 ---
 

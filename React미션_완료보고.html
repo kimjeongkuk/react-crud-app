@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코칭 상담 기록 — React SPA 미션 완료 보고</title>
+<style>
+  :root{--navy:#1B2A41;--ink:#16181D;--soft:#EEF2F6;--muted:#6B7280;
+    --blue:#3A86FF;--teal:#2A9D8F;--amber:#FFBE0B;--red:#E63946;--violet:#8338EC;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.65}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{background:var(--navy);color:#fff;padding:64px 0 48px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 10px}
+  header p{color:#cfd8e3;margin:0 0 20px}
+  .links a{display:inline-block;margin:4px 12px 4px 0;color:var(--amber);text-decoration:none;font-weight:700}
+  section{padding:48px 0;border-bottom:1px solid var(--soft)}
+  h2{font-size:24px;color:var(--navy);margin:0 0 20px}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--soft);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+  .card p{margin:0;font-size:14px}
+  .stat{font-size:44px;font-weight:800;line-height:1.1}
+  .sub{color:var(--muted);font-size:13px}
+  .ok{background:#E6F4F1;border-radius:12px;padding:16px 20px;margin-top:16px}
+  .ok li{margin:4px 0}
+  .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;margin-bottom:8px}
+  .layer{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+  .layer b{min-width:120px}
+  .flow{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  .box{color:#fff;font-weight:700;text-align:center;padding:14px;border-radius:10px}
+  .arrow{text-align:center;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
+  .tw{overflow-x:auto}
+  th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+  td{padding:10px;border-bottom:1px solid #D6DCE4}
+  code{background:var(--soft);padding:1px 6px;border-radius:4px;font-size:.9em}
+  .ts{display:flex;gap:14px;background:var(--soft);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+  .ts b{min-width:90px}
+  .todo{background:#FFF6E0;border-radius:14px;padding:20px}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{margin:6px 0}
+  footer{background:var(--navy);color:#fff;padding:56px 0}
+  footer h2{color:#fff;font-size:clamp(22px,4vw,32px)}
+  footer p{color:#cfd8e3;margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>코칭 상담 기록<br>React SPA 미션 완료 보고</h1>
+  <p>버튼 누르면 화면이 스르륵 바뀌는 요즘 웹사이트 만들기 — React + Supabase + Vercel</p>
+  <div class="links">
+    <a href="https://react-crud-app-sandy-nine.vercel.app" target="_blank" rel="noopener">🌐 react-crud-app-sandy-nine.vercel.app</a>
+    <a href="https://github.com/kimjeongkuk/react-crud-app" target="_blank" rel="noopener">💻 github.com/kimjeongkuk/react-crud-app</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section>
+  <h2>결과 한눈에</h2>
+  <div class="grid g4">
+    <div class="card"><div class="stat" style="color:var(--blue)">7</div><h3>라우트</h3><span class="sub">미션 기준 5</span></div>
+    <div class="card"><div class="stat" style="color:var(--teal)">11</div><h3>재사용 컴포넌트</h3><span class="sub">미션 기준 8</span></div>
+    <div class="card"><div class="stat" style="color:var(--violet)">2</div><h3>커스텀 훅</h3><span class="sub">미션 기준 1</span></div>
+    <div class="card"><div class="stat" style="color:var(--red)">8</div><h3>이벤트→렌더링 지점</h3><span class="sub">미션 기준 3</span></div>
+  </div>
+  <ul class="ok">
+    <li>✅ CRUD 4종 모두 Supabase 원격 데이터로 동작 — 배포 URL에서 확인</li>
+    <li>✅ 로딩·에러·빈 상태를 공통 컴포넌트로 통일 / 폼 검증·제출 중·실패 표시</li>
+    <li>✅ 트러블슈팅 15건 기록 (미션 기준 2건) · 작업 과정 기록 <code>docs/PROCESS.md</code></li>
+  </ul>
+</section>
+
+<section>
+  <h2>8단계 여정 (12/14 ~ 12/17)</h2>
+  <div class="grid g4">
+    <div class="card"><div class="num" style="background:var(--blue)">1</div><h3>프로젝트 구성</h3><p>Vite·폴더·.env 보호</p></div>
+    <div class="card"><div class="num" style="background:var(--teal)">2</div><h3>라우팅</h3><p>7개 + 레이아웃 + 404</p></div>
+    <div class="card"><div class="num" style="background:var(--violet)">3</div><h3>컴포넌트</h3><p>재사용 8개 (props)</p></div>
+    <div class="card"><div class="num" style="background:#B8860B">4</div><h3>Supabase</h3><p>테이블·RLS·연결</p></div>
+    <div class="card"><div class="num" style="background:var(--blue)">5</div><h3>조회</h3><p>커스텀 훅 + 필터</p></div>
+    <div class="card"><div class="num" style="background:var(--teal)">6</div><h3>등록·수정·삭제</h3><p>폼 UX + 알림</p></div>
+    <div class="card"><div class="num" style="background:var(--violet)">7</div><h3>이벤트→렌더링</h3><p>8곳 정리</p></div>
+    <div class="card"><div class="num" style="background:var(--red)">8</div><h3>Vercel 배포</h3><p>환경변수·자동 배포</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>구조: 역할별 분리와 데이터 흐름</h2>
+  <div class="grid g2">
+    <div>
+      <div class="layer"><b style="color:var(--blue)">pages/</b><span>라우트 단위 화면 7개</span></div>
+      <div class="layer"><b style="color:var(--teal)">components/</b><span>재사용 UI 11개 + Layout</span></div>
+      <div class="layer"><b style="color:var(--violet)">hooks/</b><span>useSessions, useSessionDetail</span></div>
+      <div class="layer"><b style="color:var(--muted)">lib/</b><span>supabase.js, sessionsApi.js</span></div>
+    </div>
+    <div class="flow">
+      <div class="box" style="background:var(--blue)">React 앱</div><div class="arrow">↓</div>
+      <div class="box" style="background:var(--violet)">supabase-js</div><div class="arrow">↓</div>
+      <div class="box" style="background:var(--teal)">Supabase DB</div>
+      <p class="sub" style="text-align:center">Vercel이 GitHub main을 자동 배포 · 키는 .env / Vercel 환경변수로만 관리</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>CRUD와 폼 UX</h2>
+  <div class="grid g2">
+    <div>
+      <div class="layer"><b style="color:var(--teal)">C 등록</b><span>폼 → createSession → 상세 + 알림</span></div>
+      <div class="layer"><b style="color:var(--blue)">R 조회</b><span>useSessions / useSessionDetail(id)</span></div>
+      <div class="layer"><b style="color:var(--violet)">U 수정</b><span>같은 폼 재사용 → updateSession</span></div>
+      <div class="layer"><b style="color:var(--red)">D 삭제</b><span>확인창 → deleteSession → 목록 + 알림</span></div>
+    </div>
+    <div class="card" style="background:#F4F1FB"><h3 style="color:var(--violet)">폼 UX 요구사항 4가지</h3>
+      <ul><li>필수값 검증 → 비면 제출 중단</li><li>필드 바로 아래 빨간 에러 문구</li><li>제출 중 버튼 비활성화 「저장 중...」</li><li>실패 시 try/catch → ErrorState 표시</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>이벤트 → 상태 → 렌더링 (8곳)</h2>
+  <div class="tw"><table>
+    <thead><tr><th>이벤트</th><th>상태 변경</th><th>렌더링 변화</th></tr></thead>
+    <tbody>
+      <tr><td>분류 필터 선택</td><td><code>setFilter</code></td><td>카드 목록·건수 변경, 0건이면 빈 상태</td></tr>
+      <tr><td>폼 입력</td><td><code>setValues</code></td><td>입력칸 값 표시 (controlled input)</td></tr>
+      <tr><td>빈 칸 제출</td><td><code>setErrors</code></td><td>빨간 테두리 + 필드 아래 문구</td></tr>
+      <tr><td>에러 칸에 입력</td><td><code>setErrors</code></td><td>그 칸 에러만 사라짐</td></tr>
+      <tr><td>등록·수정 클릭</td><td><code>setSubmitting</code></td><td>버튼 비활성화 + 「저장 중...」</td></tr>
+      <tr><td>저장 성공</td><td><code>navigate(state)</code></td><td>상세 화면 + ✅ 알림</td></tr>
+      <tr><td>삭제 확인</td><td><code>setDeleting</code></td><td>「삭제 중...」 → 목록 + ✅ 알림</td></tr>
+      <tr><td>다시 시도</td><td><code>refetch</code></td><td>로딩 → 데이터 다시 표시</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>트러블슈팅 15건에서 배운 것</h2>
+  <div class="ts"><b style="color:var(--blue)">환경</b><span>npm 실행 정책, LF/CRLF, 서버 잠금(node 프로세스), localhost 꺼짐</span></div>
+  <div class="ts"><b style="color:var(--red)">코드</b><span>빈 파일 export default 누락 → 흰 화면, JSX 최상위 요소 1개 규칙</span></div>
+  <div class="ts"><b style="color:var(--violet)">Git</b><span>원격 저장소 미연결 → remote add / set-url, 브랜치 main</span></div>
+  <div class="ts"><b style="color:var(--teal)">Supabase</b><span>.env 한글 예시 문구 → 헤더 오류, 변수 이름 불일치, SQL 중복 실행</span></div>
+  <div class="ts"><b style="color:#B8860B">배포</b><span>환경변수 중복 등록, lang="en" 자동 번역, index.html 남은 문자</span></div>
+  <p><b>공통 원칙:</b> 문제 → 원인 가설 → 확인 → 해결 (F12 Console, git status, Get-Process)</p>
+</section>
+
+<section>
+  <h2>제출 체크리스트</h2>
+  <div class="grid g2">
+    <ul class="check">
+      <li>✅ 라우트 5개 이상 · 목록/상세 · 404 · 네비게이션</li>
+      <li>✅ 재사용 컴포넌트 8개 이상 · 페이지/UI 분리</li>
+      <li>✅ 로딩·에러·빈 상태 공통 컴포넌트</li>
+      <li>✅ 커스텀 훅 1개 이상</li>
+      <li>✅ Supabase 원격 CRUD</li>
+      <li>✅ 폼 검증·에러·제출 중·실패 표시</li>
+      <li>✅ 이벤트→렌더링 3곳 이상</li>
+      <li>✅ 배포 URL · 환경변수 등록 · 배포에서 전 기능 동작</li>
+      <li>✅ .env는 .gitignore, 키 미노출</li>
+    </ul>
+    <div class="todo"><h3>⏳ 남은 할 일</h3>
+      <ul><li>화면 캡처 → <code>docs/screenshots</code></li><li>README·PROCESS 최종본 커밋</li><li><code>git log</code>로 해시 2곳 기입</li><li>배포 URL + GitHub URL 제출</li><li>(선택) 보너스: Context·Auth</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <h2>이벤트 → 상태 → 렌더링을<br>직접 만들고, 설명할 수 있게 되었다</h2>
+  <p>다음: 이 앱을 TOC 코칭 도구(버퍼 관리·처리량 회계)로 발전시키기</p>
+</div></footer>
+</body>
+</html>

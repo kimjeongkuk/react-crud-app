@@ -5,7 +5,7 @@
 
 | 항목 | 링크 |
 |---|---|
-| 🌐 배포 URL | ⏳ 8단계(배포) 완료 후 기입 |
+| 🌐 배포 URL | https://react-crud-app-sandy-nine.vercel.app |
 | 💻 GitHub | https://github.com/kimjeongkuk/react-crud-app |
 | 📘 작업 과정 기록 | [docs/PROCESS.md](docs/PROCESS.md) — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문 |
 
@@ -20,7 +20,7 @@
 | 5 | 커스텀 훅으로 목록·상세 조회 + 분류 필터 | ✅ 완료 |
 | 6 | 등록·수정 폼(검증·제출 중 상태) + 삭제 + 성공 알림 | ✅ 완료 |
 | 7 | 이벤트 → 상태 → 렌더링 지점 정리 (8곳) | ✅ 완료 |
-| 8 | Vercel 배포 + 최종 점검 | ⏳ 진행 예정 |
+| 8 | Vercel 배포 + 환경변수 등록 + 최종 점검 | ✅ 완료 |
 
 ---
 
@@ -79,7 +79,7 @@
 | 백엔드(BaaS) | Supabase (PostgreSQL, Seoul 리전) — `@supabase/supabase-js` |
 | 언어 | JavaScript (JSX) |
 | 스타일 | 순수 CSS (`src/index.css`) |
-| 배포 | ⏳ Vercel 예정 |
+| 배포 | Vercel (GitHub `main` push 시 자동 배포) |
 
 > 💡 정확한 라이브러리 버전은 `npm list react react-dom react-router-dom @supabase/supabase-js`로 확인해 기입합니다.
 
@@ -109,7 +109,8 @@ npm run dev
 react-crud-app/
 ├─ .env                  # Supabase 주소·키 (Git 제외)
 ├─ .gitignore            # .env 포함 확인 (25번째 줄)
-├─ index.html
+├─ vercel.json           # SPA 새로고침 404 방지 (모든 경로 → index.html)
+├─ index.html            # lang="ko", 제목 「코칭 상담 기록」
 ├─ package.json
 └─ src/
    ├─ main.jsx           # BrowserRouter로 App 감싸기
@@ -440,15 +441,15 @@ PS> (Select-String -Path .env -Pattern '[^\x00-\x7F]').Count
 | 7 | 저장 성공 | `navigate(..., { state })` | 상세 화면 + ✅ 알림 | `/sessions/:id` | ✅ |
 | 8 | 「삭제」 확인 | `setDeleting(true)` → 이동 | 「삭제 중...」 → 목록 + ✅ 삭제 알림 | `/sessions` | ✅ |
 
-### 4-8. 배포 ⏳ 8단계
+### 4-8. 배포 ✅
 
 | 요구사항 | 상태 |
 |---|---|
-| 외부 접속 가능한 URL (Vercel) | ⏳ |
+| 외부 접속 가능한 URL (Vercel) | ✅ https://react-crud-app-sandy-nine.vercel.app |
 | GitHub 저장소 URL | ✅ https://github.com/kimjeongkuk/react-crud-app |
 | README에 실행 방법·기술 스택 | ✅ (2장) |
-| 배포 환경에서 목록/상세/등록/수정/삭제 동작 | ⏳ |
-| Vercel 대시보드에 Environment Variables 등록 | ⏳ |
+| 배포 환경에서 목록/상세/등록/수정/삭제 동작 | ✅ 배포 URL에서 전부 확인 (404·새로고침 포함) |
+| Vercel 대시보드에 Environment Variables 등록 | ✅ `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` (Production·Preview) |
 
 **증적 — GitHub 원격 저장소 연결**
 ```powershell
@@ -471,7 +472,7 @@ branch 'main' set up to track 'origin/main'.
 | 과제 | 상태 |
 |---|---|
 | 전역 상태 (Context): 로그인 사용자 / 테마 / 알림 중 1개 | ⏳ |
-| 성능 최적화: `useMemo` / `useCallback` / `React.memo` 중 1개 | ⏳ |
+| 성능 최적화: `useMemo` / `useCallback` / `React.memo` 중 1개 | ✅ `useCallback` — `useSessions`·`useSessionDetail`의 요청 함수를 메모이제이션해 useEffect가 불필요하게 다시 실행되지 않게 함 |
 | 인증: Supabase Auth 로그인 + 보호 라우트 | ⏳ |
 
 ---
@@ -506,7 +507,7 @@ branch 'main' set up to track 'origin/main'.
 | API Key는 `.env`에 저장 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | ✅ |
 | `.gitignore`에 `.env` 포함 | `.gitignore:25:.env` | ✅ |
 | API Key를 GitHub에 푸시하지 않음 | `git status`·GitHub 저장소에서 `.env` 없음 확인 | ✅ |
-| 배포 시 대시보드에 환경변수 등록 | ⏳ 8단계 | ⏳ |
+| 배포 시 대시보드에 환경변수 등록 | Vercel Environment Variables | ✅ |
 
 **보안 메모**
 - 브라우저 앱에는 **publishable 키만** 사용합니다. `secret` / `service_role` 키는 사용하지 않습니다.
@@ -523,14 +524,14 @@ branch 'main' set up to track 'origin/main'.
 |---|---|---|---|
 | 1 | 홈 + 공통 헤더 | `docs/screenshots/01-home.png` | ⏳ 캡처 저장 |
 | 2 | 404 페이지 | `docs/screenshots/02-notfound.png` | ⏳ |
-| 3 | 컴포넌트 미리보기 (버튼·로딩·에러·빈 상태) | `docs/screenshots/03-components.png` | ⏳ |
-| 4 | 폼 미리보기 (입력 → 카드 실시간 변경) | `docs/screenshots/04-form-preview.png` | ⏳ |
+| 3 | 컴포넌트 미리보기 (버튼·로딩·에러·빈 상태) — 개발 중 `/about` 임시 화면 | `docs/screenshots/03-components.png` | ⏳ |
+| 4 | 폼 미리보기 (입력 → 카드 실시간 변경) — 개발 중 `/about` 임시 화면 | `docs/screenshots/04-form-preview.png` | ⏳ |
 | 5 | Supabase `sessions` 테이블 3 rows | `docs/screenshots/05-supabase-table.png` | ⏳ |
 | 6 | 연결 성공 화면 | `docs/screenshots/06-connect-success.png` | ⏳ |
 | 7 | 목록(카드 3장) / 필터 TOC / 빈 상태(원가) | `docs/screenshots/07-list.png` | ⏳ 캡처 저장 |
 | 8 | 상세 `/sessions/1` / 없는 번호 `/sessions/999` | `docs/screenshots/08-detail.png` | ⏳ 캡처 저장 |
 | 9 | 등록 폼 검증 에러 / 등록 후 상세 / 수정 알림 / 삭제 확인창 / 삭제 알림 | `docs/screenshots/09-crud-*.png` | ⏳ 캡처 저장 |
-| 10 | 배포 URL 접속 화면 | | ⏳ 8단계 |
+| 10 | 배포 URL 목록(카드 4장) / 안내 화면 | `docs/screenshots/10-deploy.png` | ⏳ 캡처 저장 |
 
 <!-- 이미지 삽입 예: ![홈 화면](docs/screenshots/01-home.png) -->
 
@@ -636,6 +637,25 @@ branch 'main' set up to track 'origin/main'.
 - **확인:** VS Code 탭의 ●(미저장) 여부, 파일 안에서 `Ctrl+F` → `handleDelete` 검색으로 코드 반영 여부 확인
 - **해결:** 저장 후 브라우저 `F5` 새로고침 → 「삭제」 버튼 표시
 
+### T12. Vercel — 환경변수 중복으로 「Create Project」 진행 안 됨
+- **문제:** `Environment variable "VITE_SUPABASE_PUBLISHABLE_KEY" is invalid` / `A variable with the name ... already exists for the targets production and preview`
+- **원인:** `.env` 두 줄을 붙여 넣어 자동 등록된 변수를 수동으로 한 번 더 입력해 이름이 중복됨
+- **해결:** 중복 줄을 「—」로 삭제 → Create Project → Deploy
+
+### T13. 배포 사이트 대신 localhost를 보고 있었음
+- **문제:** 배포 확인 중 `ERR_CONNECTION_REFUSED`
+- **원인:** 브라우저 탭이 `localhost:5173`(내 PC 개발 서버, 꺼져 있음)
+- **해결:** 주소가 `vercel.app`인 탭에서 확인 — 배포 사이트는 내 PC와 무관하게 항상 열림
+
+### T14. 한국어 문구가 다르게 보임 (Chrome 자동 번역)
+- **문제:** 배포 사이트 홈 문구가 「제조기업…액션」이 아니라 「기술기업…조치」로 표시
+- **원인:** Vite 기본 `index.html`이 `<html lang="en">` → Chrome이 영어 페이지로 판단해 한국어를 자동 번역
+- **해결:** `<html lang="ko">`, `<title>코칭 상담 기록</title>`로 수정 → push → 자동 재배포
+
+### T15. 헤더 위에 `<` 한 글자가 보임
+- **원인:** `index.html` 수정 중 꺾쇠 하나가 남음
+- **해결:** `index.html` 전체를 올바른 내용으로 교체
+
 ---
 
 ## 10. 커밋 기록
@@ -655,3 +675,6 @@ branch 'main' set up to track 'origin/main'.
 | `e17a6d3` | Feat: 상담 기록 등록 폼(검증·제출 중 상태) 구현 | 6 |
 | `957e0b9` | Feat: 상담 기록 수정 기능 구현 (등록 폼 재사용) | 6 |
 | `b54ff15` | Feat: 상담 기록 삭제 및 성공 알림(Notice) 구현 - CRUD 완성 | 6 |
+| `2519a15` | Chore: SPA 새로고침 404 방지를 위한 vercel.json 추가 | 8 |
+| `b1edbcf` | Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리 | 8 |
+| `7b9b72a` | Fix: index.html에 남은 불필요한 문자 제거 | 8 |
