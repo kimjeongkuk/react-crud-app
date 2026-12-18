@@ -14,7 +14,7 @@ export default function SessionNewPage() {
   // 폼에 넘겨줄 저장 함수: 저장 성공 → 새 기록의 상세 화면으로 이동
   async function handleCreate(values) {
     const created = await createSession(values); // 실패하면 SessionForm의 catch로 감
-    navigate(`/sessions/${created.id}`);
+    navigate(`/sessions/${created.id}`, { state: { message: "새 상담 기록이 등록되었습니다." } });
   }
 
   return (
