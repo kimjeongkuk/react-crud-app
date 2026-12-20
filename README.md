@@ -546,6 +546,7 @@ branch 'main' set up to track 'origin/main'.
 
 ---
 
+
 ## 9. 트러블슈팅
 
 ### T1. PowerShell에서 `npm` 실행이 차단됨
