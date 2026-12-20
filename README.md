@@ -73,15 +73,15 @@
 
 | 구분 | 사용 기술 |
 |---|---|
-| 프레임워크 | React (Vite 템플릿) |
+| 프레임워크 | React **19.3.1** · react-dom **19.3.1** (Vite 템플릿) |
 | 빌드 도구 | Vite v8.4.2 (create-vite v9.4.0) |
-| 라우팅 | react-router-dom |
-| 백엔드(BaaS) | Supabase (PostgreSQL, Seoul 리전) — `@supabase/supabase-js` |
+| 라우팅 | react-router-dom **7.18.7** |
+| 백엔드(BaaS) | Supabase (PostgreSQL, Seoul 리전) — `@supabase/supabase-js` **2.120.0** |
 | 언어 | JavaScript (JSX) |
 | 스타일 | 순수 CSS (`src/index.css`) |
 | 배포 | Vercel (GitHub `main` push 시 자동 배포) |
 
-> 💡 정확한 라이브러리 버전은 `npm list react react-dom react-router-dom @supabase/supabase-js`로 확인해 기입합니다.
+> 버전 확인 명령: `npm list react react-dom react-router-dom @supabase/supabase-js --depth=0` (2026-12-20 기준)
 
 ### 백엔드 선택 이유: 왜 Supabase인가 (평가 #16 보완)
 
@@ -108,7 +108,6 @@
 | 4 | Vercel 「already exists」 | 같은 환경변수를 두 번 등록 | 중복 행 삭제 후 재배포 → 배포 URL CRUD 정상 | `.env`는 GitHub에 안 올라가므로 대시보드에 정확히 한 번 | T12 |
 | 5 | `/sessions/abcd` → bigint 오류 노출 | id 열(bigint)에 문자로 조회 | 조회 전 숫자 검사 → 「찾을 수 없음」 처리 | DB 타입을 알고 프론트에서 먼저 거르기 | T16 |
 | 6 | 로그인 없이 CRUD 하려면 쓰기 권한 필요 | 미션은 RLS 필수 아님 | anon 허용 정책 + **가상 데이터만** 사용, secret·service_role 키 미사용 | Auth 도입 시 「본인 기록만」 정책으로 좁힐 계획 | — |
-
 
 ### 실행 방법 (로컬)
 
@@ -383,7 +382,7 @@ PS> git push
 
 | 요구사항 | 상태 |
 |---|---|
-| 목록 조회 | ✅ 카드 3장, 최근 날짜 순 정렬 |
+| 목록 조회 | ✅ 카드 목록(샘플 3건 → 현재 4건), 최근 날짜 순 정렬 |
 | 상세 조회 (라우트 파라미터) | ✅ `/sessions/:id` → `useParams` → `.eq("id", id)` |
 | 등록 | ✅ 폼 → `createSession` → 새 기록 상세로 이동 + 알림 |
 | 수정 | ✅ 기존 값이 채워진 폼 → `updateSession` → 상세로 이동 + 알림 |
@@ -515,7 +514,7 @@ branch 'main' set up to track 'origin/main'.
 | Node.js | v26.13.0 |
 | npm | 11.20.0 |
 | Vite | v8.4.2 |
-| React | 18 이상 (미션 조건) — 정확한 버전은 `npm list react`로 기입 |
+| React | **19.3.1** (미션 조건 「18 이상」 충족) |
 | Git / GitHub | `main` 브랜치, 원격 `origin` |
 | Supabase | Free 플랜, Seoul 리전 |
 
@@ -571,10 +570,9 @@ branch 'main' set up to track 'origin/main'.
 ### 8-8. 404 페이지
 ![404 페이지](docs/screenshots/08-notfound.png)
 
----
-### 8-2. 배포 환경 CRUD 실행 검증 (평가 #5 보완)
+### 8-9. 배포 환경 CRUD 실행 검증 (평가 #5 보완)
 
-> **검증 환경:** https://react-crud-app-sandy-nine.vercel.app (Chrome) · **검증일:** 2026-12-20 · **데이터:** 가상 데이터만 사용
+> **검증 환경:** https://react-crud-app-sandy-nine.vercel.app (Microsoft Edge) · **검증일:** 2026-12-20 · **데이터:** 가상 데이터만 사용
 > 모든 캡처는 **주소창에 `vercel.app` 주소가 보이도록** 배포 사이트에서 찍었습니다. (localhost 아님)
 
 | # | 기능 | 배포 URL에서 한 동작 | 기대 결과 | 결과 | 캡처 |
@@ -607,6 +605,8 @@ branch 'main' set up to track 'origin/main'.
 ![Supabase-반영](docs/screenshots/16-supabase-table.png)
 
 > 🔒 캡처에 API Key·DB 비밀번호·이메일은 포함하지 않았습니다. (Supabase 화면은 표 영역만 잘라서 저장)
+
+---
 
 ## 9. 트러블슈팅
 
@@ -733,11 +733,20 @@ branch 'main' set up to track 'origin/main'.
 - **해결:** `useSessionDetail`에서 요청 전에 `/^\d+$/.test(id)`로 숫자인지 검사 → 숫자가 아니면 DB에 묻지 않고 `session = null` → 「abcd번 상담 기록을 찾을 수 없습니다」 빈 상태로 처리
 - **구분:** `/abcd`처럼 어떤 라우트에도 맞지 않는 주소는 `path="*"` → 404 페이지
 
+### T17. 수정한 파일이 커밋에서 빠짐
+- **문제:** 6단계에서 고친 `SessionNewPage.jsx`(등록 성공 알림 전달)가 커밋되지 않아, 배포 사이트에서 등록 후 초록 알림이 나오지 않음
+- **발견:** VS Code Explorer에서 파일 옆 **`M`**(수정됨) 표시 → `git diff src/pages/SessionNewPage.jsx`로 바뀐 줄 확인
+- **원인:** 여러 파일을 고치는 중 일부만 저장·커밋된 상태로 다음 단계로 넘어감
+- **해결:** 의도한 변경임을 확인 후 커밋·push (`80794c1`) → 자동 재배포
+- **예방:** 커밋 전에 **`git status --short`**로 `M`/`??` 목록을 확인하고, 커밋 후 `git status`가 `working tree clean`인지 확인
+- **참고:** 의도하지 않은 변경이었다면 `git restore <파일>`로 마지막 커밋 상태로 되돌림
+
 ---
 
 ## 10. 커밋 기록
 
-> `git log --oneline` 기준 **14개** (오래된 순). 메시지 머리말: `Feat` 기능 / `Fix` 수정 / `Refactor` 정리 / `Docs` 문서 / `Chore` 설정
+> `git log --oneline` 기준 **24개** (오래된 순, `84d9c51`까지). 이 README를 갱신한 커밋 이후의 기록은 `git log --oneline`으로 확인합니다.
+> 메시지 머리말: `Feat` 기능 / `Fix` 수정 / `Refactor` 정리 / `Docs` 문서 / `Chore` 설정
 
 | # | 해시 | 메시지 | 단계 |
 |---|---|---|---|
@@ -755,3 +764,13 @@ branch 'main' set up to track 'origin/main'.
 | 12 | `2519a15` | Chore: SPA 새로고침 404 방지를 위한 vercel.json 추가 | 8 |
 | 13 | `b1edbcf` | Refactor: 페이지 언어(ko)·제목 설정 및 안내 화면 정리 | 8 |
 | 14 | `7b9b72a` | Fix: index.html에 남은 불필요한 문자 제거 | 8 |
+| 15 | `fb18021` | Docs: 최종 README 및 작업 과정 기록(PROCESS.md) 정리 | 최종 점검 |
+| 16 | `8286df5` | Docs: 최종 README 및 작업 과정 기록(PROCESS.md) 정리 | 최종 점검 |
+| 17 | `de3a937` | Docs: 문서 파일을 docs 폴더로 정리하고 중복 파일 삭제 | 최종 점검 |
+| 18 | `1c0bfa5` | Fix: README·PROCESS.md를 올바른 원본 내용으로 교체 | 최종 점검 |
+| 19 | `2fb7b33` | Fix: 숫자가 아닌 id 접근 시 에러 대신 '찾을 수 없음' 표시 | 최종 점검 (T16) |
+| 20 | `089acf3` | Docs: 결과 화면 캡처 8장 추가 및 최종 README·PROCESS 정리 | 최종 점검 |
+| 21 | `45af0d0` | Docs: 평가 대비 심화 Q&A와 역방향 학습 과제 추가 | 최종 점검 |
+| 22 | `80794c1` | Fix: 새 기록 등록 성공 시 알림 메시지 전달 (누락분 반영) | 최종 점검 (T17) |
+| 23 | `e7198e1` | Docs: 배포 환경 CRUD 실행 증거(캡처 8장) 추가 - 평가 #5 보완 | 평가 보완 |
+| 24 | `84d9c51` | Docs: Supabase 선택 이유·어려움 사례 분리 및 배포 캡처 09·10 교체 - 평가 #5·#16 보완 | 평가 보완 |
