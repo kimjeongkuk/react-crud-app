@@ -7,6 +7,7 @@
 |---|---|
 | 🌐 배포 URL | https://react-crud-app-sandy-nine.vercel.app |
 | 💻 GitHub | https://github.com/kimjeongkuk/react-crud-app |
+| 🧾 배포 실행 로그 | [docs/DEPLOY_LOG.md](docs/DEPLOY_LOG.md) — 배포 URL 접속 로그 + CRUD 요청 로그(POST 201 · GET 200 · PATCH 200 · DELETE 204) |
 | 📘 작업 과정 기록 | [docs/PROCESS.md](docs/PROCESS.md) — 단계별 개념·명령어·전체 코드·확인·실수와 해결·예상 질문, **평가 대비 심화 Q&A 14개**, **역방향 학습 과제 8개** |
 
 ### 진행 현황
@@ -605,6 +606,43 @@ branch 'main' set up to track 'origin/main'.
 ![Supabase-반영](docs/screenshots/16-supabase-table.png)
 
 > 🔒 캡처에 API Key·DB 비밀번호·이메일은 포함하지 않았습니다. (Supabase 화면은 표 영역만 잘라서 저장)
+
+### 8-10. 배포 환경 실행 로그 (텍스트 증거) — 평가 #5 보완
+
+> 전체 로그와 해석: **[docs/DEPLOY_LOG.md](docs/DEPLOY_LOG.md)** · 측정: 2026-12-20, Microsoft Edge, 배포 URL에서 실행
+
+**① 배포 URL 접속 로그** (PowerShell `Invoke-WebRequest`)
+```text
+2026-12-20 14:31:14
+/               HTTP 200  root=True
+/sessions       HTTP 200  root=True
+/sessions/4     HTTP 200  root=True   ← 상세 주소 직접 접속·새로고침해도 404 없음 (vercel.json)
+/sessions/new   HTTP 200  root=True
+/about          HTTP 200  root=True
+/abcd           HTTP 200  root=True   ← 서버는 index.html 반환, 화면은 React Router가 404 페이지 표시
+```
+
+**② CRUD 요청 로그** (Edge DevTools → 네트워크, 필터 `sessions` · Fetch/XHR, 초기자: 배포 번들 `index-B84XL85n.js`)
+```text
+요청 이름                                   메서드   상태
+sessions?select=*&order=session_date.desc   GET      200   ← R 목록 조회
+sessions?select=*                           POST     201   ← C 등록 (새 id 9)
+sessions?select=*&id=eq.9                   GET      200   ← R 상세 조회
+sessions?id=eq.9&select=*                   PATCH    200   ← U 수정 (분류 → TOC)
+sessions?id=eq.9                            DELETE   204   ← D 삭제
+sessions?select=*&order=session_date.desc   GET      200   ← 삭제 후 목록 재조회 (4건)
+```
+
+| CRUD | 요청 → 상태 코드 | 화면 결과 |
+|---|---|---|
+| C | `POST` → **201 Created** | 「✅ 새 상담 기록이 등록되었습니다.」 |
+| R | `GET` → **200 OK** | 카드 목록 / 상세 내용 표시 |
+| U | `PATCH` → **200 OK** | 「✅ 수정 내용이 저장되었습니다.」 |
+| D | `DELETE` → **204 No Content** | 「✅ 상담 기록이 삭제되었습니다.」, 목록 4건 |
+
+![네트워크 CRUD 로그](docs/screenshots/17-network-crud.png)
+
+> 요청이 Vercel 배포 번들에서 Supabase로 나갔으므로, 배포 환경 변수(`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`)가 정상 등록되어 있음도 함께 증명됩니다. 🔒 로그에는 키·프로젝트 ID를 넣지 않았습니다.
 
 ---
 
