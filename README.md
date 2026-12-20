@@ -83,6 +83,33 @@
 
 > 💡 정확한 라이브러리 버전은 `npm list react react-dom react-router-dom @supabase/supabase-js`로 확인해 기입합니다.
 
+### 백엔드 선택 이유: 왜 Supabase인가 (평가 #16 보완)
+
+미션 조건은 「Supabase 또는 Firebase 중 하나」. 상담 기록 데이터의 성격과 학습 목표를 기준으로 비교해 **Supabase**를 선택했습니다.
+
+| 기준 | Supabase (선택) | Firebase | 내 판단 |
+|---|---|---|---|
+| 데이터 모양 | 관계형 DB(PostgreSQL), 행·열이 고정된 표 | 문서형 NoSQL(Firestore), 문서마다 구조 자유 | 상담 기록은 고객사명·제목·상담일·분류·내용처럼 **열이 고정된 표 데이터** → 표 구조가 자연스러움 |
+| 정렬·조회 | `.order("session_date")`, `.eq("id", id)` — SQL처럼 읽힘 | 정렬·복합 조건에 인덱스 설정이 필요할 수 있음 | 최신순 정렬 + id 조회만 필요 → 코드가 짧고 설명하기 쉬움 |
+| 테이블 준비 | SQL 편집기에서 `create table` + 샘플 데이터 한 번에 | 콘솔에서 컬렉션·문서 하나씩 생성 | 만든 과정을 SQL 그대로 기록해 **누구나 재현** 가능 |
+| 결과 확인 | Table Editor에서 엑셀처럼 확인 | 문서 트리 형태 | CRUD가 DB에 반영됐는지 표로 증명하기 쉬움 (캡처 16) |
+| React 연결 | `@supabase/supabase-js` + URL·publishable key 2개 | SDK 설정값 여러 개 | `.env` 변수 2개만 관리 → 보안 점검이 단순 |
+| 확장성 | Auth·RLS를 같은 프로젝트에서 사용 | Auth·Rules 제공 | 보너스(로그인·보호 라우트)로 이어 가기 좋음 |
+
+> Firebase가 나쁘다는 뜻이 아니라, 「열이 고정된 표 데이터 + SQL로 재현 가능한 설정」이라는 이 서비스의 조건에 Supabase가 더 맞았다는 판단입니다.
+
+### Supabase 연동 어려움 사례 (선택 이유와 분리)
+
+| # | 어려움 | 원인 | 해결 | 배운 점 | 상세 |
+|---|---|---|---|---|---|
+| 1 | `non ISO-8859-1 code point` 오류, 데이터 안 나옴 | `.env` 키 자리에 한글 안내 문구가 남아 HTTP 헤더에 한글이 들어감 | Connect 화면에서 다시 복사, `Select-String`으로 한글 2개 → 0개 확인 | 환경변수는 눈이 아니라 명령으로 검증 | T8 |
+| 2 | 키 값이 `undefined` | `.env` 변수 이름과 코드의 `import.meta.env.VITE_…` 이름 불일치 | `VITE_SUPABASE_PUBLISHABLE_KEY`로 통일 (Vite는 `VITE_` 변수만 공개) | 이름 하나 차이도 「연결 안 됨」 → 누락 시 console.error | T8 |
+| 3 | `relation "sessions" already exists` | 테이블 생성 SQL을 두 번 실행 | Table Editor에서 테이블·샘플 3건 확인 → 재실행 불필요 | 「이미 있음」 오류는 상태 확인부터 | T9 |
+| 4 | Vercel 「already exists」 | 같은 환경변수를 두 번 등록 | 중복 행 삭제 후 재배포 → 배포 URL CRUD 정상 | `.env`는 GitHub에 안 올라가므로 대시보드에 정확히 한 번 | T12 |
+| 5 | `/sessions/abcd` → bigint 오류 노출 | id 열(bigint)에 문자로 조회 | 조회 전 숫자 검사 → 「찾을 수 없음」 처리 | DB 타입을 알고 프론트에서 먼저 거르기 | T16 |
+| 6 | 로그인 없이 CRUD 하려면 쓰기 권한 필요 | 미션은 RLS 필수 아님 | anon 허용 정책 + **가상 데이터만** 사용, secret·service_role 키 미사용 | Auth 도입 시 「본인 기록만」 정책으로 좁힐 계획 | — |
+
+
 ### 실행 방법 (로컬)
 
 ```bash
@@ -545,7 +572,41 @@ branch 'main' set up to track 'origin/main'.
 ![404 페이지](docs/screenshots/08-notfound.png)
 
 ---
+### 8-2. 배포 환경 CRUD 실행 검증 (평가 #5 보완)
 
+> **검증 환경:** https://react-crud-app-sandy-nine.vercel.app (Chrome) · **검증일:** 2026-12-20 · **데이터:** 가상 데이터만 사용
+> 모든 캡처는 **주소창에 `vercel.app` 주소가 보이도록** 배포 사이트에서 찍었습니다. (localhost 아님)
+
+| # | 기능 | 배포 URL에서 한 동작 | 기대 결과 | 결과 | 캡처 |
+|---|---|---|---|---|---|
+| 1 | **R** 목록 조회 | `/sessions` 접속 | Supabase 데이터가 카드 목록으로 표시 | ✅ | 09 |
+| 2 | **R** 상세 조회 | 카드 클릭 → `/sessions/:id` → **F5 새로고침** | 상세 내용 표시, 새로고침해도 404 없음 | ✅ | 10 |
+| 3 | **C** 등록 | `/sessions/new`에서 입력 → 「등록」 | 새 기록 상세로 이동 + 「새 상담 기록이 등록되었습니다」 | ✅ | 11, 12 |
+| 4 | **U** 수정 | 상세 → 「수정」 → 내용 변경 → 「저장」 | 바뀐 내용 + 「수정 내용이 저장되었습니다」 | ✅ | 13 |
+| 5 | **D** 삭제 | 상세 → 「삭제」 → 확인 창 「확인」 | 목록으로 이동 + 삭제 알림, 해당 카드 사라짐 | ✅ | 14, 15 |
+| 6 | 원격 저장 확인 | Supabase Table Editor에서 `sessions` 확인 | 등록·수정·삭제가 DB에 그대로 반영 | ✅ | 16 |
+
+**① 목록 (R)**
+![배포-목록](docs/screenshots/09-deploy-list.png)
+
+**② 상세 + 새로고침 (R)**
+![배포-상세](docs/screenshots/10-deploy-detail.png)
+
+**③ 등록 (C) — 입력 / 저장 후 알림**
+![배포-등록-입력](docs/screenshots/11-deploy-create-form.png)
+![배포-등록-완료](docs/screenshots/12-deploy-create-done.png)
+
+**④ 수정 (U)**
+![배포-수정-완료](docs/screenshots/13-deploy-update-done.png)
+
+**⑤ 삭제 (D) — 확인 창 / 삭제 후 목록**
+![배포-삭제-확인](docs/screenshots/14-deploy-delete-confirm.png)
+![배포-삭제-완료](docs/screenshots/15-deploy-delete-done.png)
+
+**⑥ Supabase에 실제 반영 (원격 데이터 증거)**
+![Supabase-반영](docs/screenshots/16-supabase-table.png)
+
+> 🔒 캡처에 API Key·DB 비밀번호·이메일은 포함하지 않았습니다. (Supabase 화면은 표 영역만 잘라서 저장)
 
 ## 9. 트러블슈팅
 
